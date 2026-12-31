@@ -541,11 +541,11 @@ function env(src,vol,len,at,out=src){const g=ac.createGain(),t=ac.currentTime+at
 function tone(f,type,vol,len,at=0){if(!audio())return;const o=ac.createOscillator();o.type=type;o.frequency.value=f;env(o,vol,len,at)}
 function clack(){
   if(!audio())return;
-  const b=ac.createBuffer(1,ac.sampleRate*.04,ac.sampleRate),d=b.getChannelData(0);
-  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);
-  const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;s.playbackRate.value=.85+Math.random()*.3;
-  f.type='bandpass';f.frequency.value=2200;f.Q.value=.8;s.connect(f);env(s,.7,.05,0,f);
-  tone(140+Math.random()*40,'triangle',.18,.05);
+  const len=.022,b=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.003)); // sharp attack, fast decay
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;s.playbackRate.value=.95+Math.random()*.1;
+  f.type='highpass';f.frequency.value=1800;s.connect(f);env(s,.9,len,0,f);
+  tone(3200+Math.random()*300,'square',.05,.012); // metallic tick
 }
 for(const id of ['text','ex'])$(id).addEventListener('input',e=>{clack();if(e.inputType==='insertLineBreak')tone(1900,'sine',.16,.5,.04)});
 cmd.addEventListener('input',()=>tone([523,659,784,988,1175][Math.random()*5|0],'square',.04,.045));
