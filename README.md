@@ -2,7 +2,7 @@
 
 > A blog that thinks it’s an operating system.
 
-**[Live demo](https://aayushbannapure.github.io/dev-thoughts/)**
+**[Live demo](https://aayushbannapure.github.io/devthoughts/)**
 
 `/dev/thoughts` is a single-file blog with a systems programming flavour. Posts are files, the home page is `ls -l`, and there’s a command line at the bottom.
 
@@ -14,7 +14,7 @@
 - **Vim-flavoured editor:** `Ctrl/⌘ + S` to write, `Esc` to quit
 - **Synthesized sound:** typewriter clacks and terminal blips via the Web Audio API, with a mute button
 - **Visuals:** liquid glass panels over an anti-design background, with a cursor underglow
-- **Backups:** export and restore your posts as JSON
+- **Public and private posts**, synced through the repository
 
 ## Commands
 
@@ -29,6 +29,8 @@
 | `vim N` | Edit a post |
 | `touch` | Create a new post |
 | `shuf` | Open a random post |
+| `login` / `logout` | Owner access |
+| `forget` | Remove the saved token from this browser |
 
 ## Built with
 
@@ -44,14 +46,16 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Where posts are stored
+## Storage and security
 
-Posts are saved in your browser’s `localStorage`. There is no server or database.
+Posts live in `posts.json` in this repository, read and written through the GitHub API. There is no separate server.
 
-- Visitors see only the posts saved in their own browser.
-- Posts don’t sync between devices or web addresses.
-- Clearing site data deletes them, so keep a backup.
-- Storage isn’t encrypted, so don’t keep secrets in it.
+- **Public posts** are plain text and visible to everyone.
+- **Private posts** have their title and text encrypted in the browser (AES-GCM, key derived with PBKDF2). Their dates and approximate sizes remain visible in the file.
+- The owner’s GitHub token is stored in the browser only in encrypted form.
+- Posts sync across devices and survive clearing site data.
+- A forgotten passphrase means private posts cannot be recovered.
+- Git history keeps old versions, so anything published as public stays there.
 
 ## Browser notes
 

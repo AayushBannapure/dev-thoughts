@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/dev/thoughts</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Martian+Mono:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1030;--ink:#f3f6ff;--dim:#b8c2e6;--hot:#ffd27a;--cool:#8ff0ff;--red:#ffa39c;
+--glass:linear-gradient(135deg,#ffffff24,#ffffff0a 45%,#ffffff14);
+--rim:inset 0 1px 1px #ffffffb0,inset 0 -1px 1px #ffffff40,inset 0 0 22px #ffffff12,0 18px 50px #02041a80}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.65 "IBM Plex Mono",ui-monospace,monospace}
+main{max-width:54rem;margin:auto;padding:1.5rem 1rem 3rem}
+.glass,#shell{position:relative;background:var(--glass);border:1px solid #ffffff30;border-radius:28px;box-shadow:var(--rim);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
+.glass{padding:1.2rem 1.4rem;margin-top:1rem}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--x,20%) var(--y,0%),#ffffff26,transparent 70%)}
+h1{font:800 clamp(1.7rem,7vw,3rem) "Martian Mono",monospace;margin:0;background:linear-gradient(100deg,#fff,var(--cool),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.4rem;color:var(--hot);margin:.3rem 0;overflow-wrap:anywhere}
+.dim,pre.boot{color:var(--dim)}
+pre{font:inherit;margin:.8rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.boot{min-height:5em;font-size:.82rem;margin-bottom:0}
+button,.btn{font:inherit;color:var(--ink);background:var(--glass);border:1px solid #ffffff38;border-radius:99px;padding:.35rem 1rem;box-shadow:inset 0 1px 1px #ffffff90,0 6px 16px #02041a55;cursor:pointer;transition:transform .25s cubic-bezier(.3,2,.5,1),background .2s}
+button:hover,.btn:hover{background:#ffffff38;transform:translateY(-2px) scale(1.04)}
+button:active,.btn:active{transform:scale(.94)}
+:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+#map{display:flex;gap:3px;height:38px;padding:4px;border-radius:99px;background:#02041a66;box-shadow:inset 0 3px 8px #0008;margin-bottom:.4rem}
+#map button{padding:0;min-width:8px;border:0;background:linear-gradient(#fff9,var(--cool) 40%,#2a7fd0)}
+#map button:nth-child(even){background:linear-gradient(#fff9,#c79bff 40%,#7047d6)}
+.file{display:grid;grid-template-columns:6rem 5rem 7rem 1fr;gap:.8rem;width:100%;text-align:left;border-radius:18px;padding:.75rem 1rem;margin-bottom:.6rem;overflow-wrap:anywhere}
+.file:hover{transform:translateX(6px)}
+@media(max-width:600px){.file{grid-template-columns:1fr}.file span:not(:last-child){display:none}}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#02041a55;border:1px solid #ffffff30;border-radius:16px;padding:.7rem 1rem;box-shadow:inset 0 2px 8px #0006;caret-color:var(--hot)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+textarea{min-height:19rem;margin-top:.6rem;resize:vertical}
+#shell{display:flex;gap:.8rem;align-items:center;margin-top:1.2rem;padding:.6rem .8rem .6rem 1.3rem;position:sticky;bottom:12px;z-index:2;border-radius:99px;color:var(--hot)}
+.refract #shell{backdrop-filter:url(#liquid) blur(3px) saturate(180%)}
+#status{color:var(--red);min-height:1.6em}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.glass,#shell,.refract #shell{background:#1a2150;backdrop-filter:none}}
+.anti{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#e9e7df repeating-linear-gradient(90deg,transparent 0 79px,#0003 79px 80px)}
+.anti b{position:absolute;white-space:nowrap;font:800 clamp(3.5rem,13vw,10rem)/1 "Martian Mono",monospace;color:#111}
+.anti b:nth-of-type(1){top:3%;left:-4%;transform:rotate(-7deg);color:#ff2b00}
+.anti b:nth-of-type(2){top:31%;right:-12%;transform:rotate(90deg);color:#1b22ff}
+.anti b:nth-of-type(3){bottom:17%;left:-2%;transform:rotate(4deg);color:transparent;-webkit-text-stroke:3px #111}
+.anti b:nth-of-type(4){bottom:-2%;right:4%;background:#d6ff00;transform:rotate(-3deg)}
+.anti i{position:absolute}
+.anti i:nth-of-type(1){width:46vmax;height:46vmax;border-radius:50%;background:#ff3df2;top:18%;left:-18vmax}
+.anti i:nth-of-type(2){width:130vw;height:54px;left:-10vw;top:58%;rotate:-11deg;background:repeating-linear-gradient(45deg,#111 0 22px,#ffd400 22px 44px)}
+.anti i:nth-of-type(3){width:34vmax;height:40vmax;right:-6vmax;top:-8vmax;rotate:17deg;background:#00d26a;border:10px solid #111}
+.anti u{position:absolute;top:47%;left:0;width:max-content;background:#111;color:#fff;rotate:3deg;font-size:1.4rem;white-space:nowrap;animation:tick 14s steps(40) infinite alternate}
+@keyframes tick{to{transform:translateX(-30vw)}}
+main>.row>*{background:#111;border-color:#fff}main>.row>:hover{background:#1b22ff}#status:not(:empty){background:#111;padding:.3rem 1rem;border-radius:99px}
+.glass,#shell{background:linear-gradient(135deg,#1a2150d9,#0b1030cc 45%,#1a2150d4)}
+@media(prefers-reduced-transparency:reduce){.glass,#shell,.refract #shell{background:#1a2150;backdrop-filter:none}}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px;z-index:-1;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,scale .2s;filter:blur(18px)}
+#glow::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(#00e5ff,#7a3cff,#ff2bd6,#ffb000,#00e5ff);-webkit-mask:radial-gradient(closest-side,#000 15%,transparent);mask:radial-gradient(closest-side,#000 15%,transparent);animation:spin 4s linear infinite}
+@keyframes spin{to{rotate:1turn}}
+#priv{width:auto}
+</style></head><body><div class="anti" aria-hidden="true"><b>SEGFAULT</b><b>0xDEADBEEF</b><b>KERNEL PANIC</b><b>*(int*)0</b><i></i><i></i><i></i><u>core dumped core dumped core dumped core dumped core dumped</u></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="glow" aria-hidden="true"></div>
+<main>
+<header class="glass"><h1>/dev/thoughts</h1>
+<pre class="boot" id="boot"></pre></header>
+<p id="status" role="status"></p>
+<section id="list" class="glass">
+  <div id="map" aria-label="Memory map of posts by size"></div>
+  <small class="dim" id="usage"></small>
+  <pre>$ ls -l ~/posts</pre>
+  <div id="posts"></div>
+</section>
+<section id="read" class="glass" hidden>
+  <h2 id="rTitle"></h2><small class="dim" id="rMeta"></small><pre id="rBody"></pre>
+  <div class="row"><button data-c="ls">cd ..</button><button id="hex">xxd</button><button class="own" id="edit">vim</button><button class="own" id="del">rm</button></div>
+</section>
+<section id="write" class="glass" hidden>
+  <p class="dim">-- INSERT --  Ctrl/⌘+S writes, Esc quits</p>
+  <input id="title" placeholder="filename" aria-label="Title">
+  <textarea id="text" placeholder="// what did you break today?" aria-label="Post"></textarea>
+  <label><input type="checkbox" id="priv"> private (encrypted)</label>
+  <div class="row"><button id="save">:wq</button><button id="quit">:q</button></div>
+</section>
+<form id="login" class="glass" hidden><p>owner login</p><input id="token" type="password" placeholder="GitHub token (first time on this device)" aria-label="GitHub token" autocomplete="off"><div class="row"><input id="pw" type="password" placeholder="passphrase" aria-label="Passphrase"></div><div class="row"><button>unlock</button><button type="button" data-c="ls">cancel</button></div></form>
+<form id="shell"><label for="cmd">$</label><input id="cmd" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+<div class="row"><button id="auth" type="button">login</button><button class="own" data-c="touch">touch new</button><button data-c="shuf">shuf</button><button id="mute" type="button"></button><button class="own" id="export">backup</button><label class="btn own">restore<input id="import" type="file" accept=".json" hidden></label></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const REPO='aayushbannapure/devthoughts',BRANCH='main';
+const API='https://api.github.com/repos/'+REPO+'/contents/posts.json';
+const VAULT='dt-vault',OLD='scrapbook-posts';
+let posts=[],cur=null,editing=null,armed='',token='',pass='',salt=null,busy=false;
+const say=t=>$('status').textContent=t;
+const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const bytes=s=>new TextEncoder().encode(s);
+const date=ms=>new Date(ms).toISOString().slice(0,10);
+const addr=p=>'0x'+(Number(p.created)>>>0).toString(16).padStart(8,'0');
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+
+/* crypto: PBKDF2 key derivation + AES-GCM */
+const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const keys=new Map();
+async function derive(pw,s){
+  const id=pw+'|'+b64(s);
+  if(!keys.has(id)){
+    const base=await crypto.subtle.importKey('raw',bytes(pw),'PBKDF2',false,['deriveKey']);
+    keys.set(id,await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']));
+  }
+  return keys.get(id);
+}
+async function seal(obj,pw,s){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await derive(pw,s),bytes(JSON.stringify(obj)));
+  return {s:b64(s),i:b64(iv),d:b64(new Uint8Array(d))};
+}
+async function unseal(box,pw){
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.i)},await derive(pw,unb64(box.s)),unb64(box.d));
+  return JSON.parse(new TextDecoder().decode(d));
+}
+
+/* storage: posts.json in the repository */
+async function gh(url,opt={},accept='application/vnd.github+json'){
+  return fetch(url,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:accept}});
+}
+async function remote(){
+  const url=API+'?ref='+BRANCH,r=await gh(url);
+  if(r.status===404)return {list:[]};
+  if(!r.ok)throw new Error('GitHub said '+r.status);
+  const f=await r.json();
+  const text=f.content?new TextDecoder().decode(unb64(f.content)):await (await gh(url,{},'application/vnd.github.raw+json')).text();
+  return {list:JSON.parse(text),sha:f.sha};
+}
+async function view(list){
+  const out=[];
+  for(const p of list){
+    if(!p.enc)out.push({...p,priv:false});
+    else if(pass)try{out.push({id:p.id,created:p.created,...await unseal(p.enc,pass),priv:true})}catch(e){}
+  }
+  return out;
+}
+async function commit(change){
+  if(!token){say('EPERM: log in first.');return false}
+  if(busy)return false;
+  busy=true;say('pushing...');
+  try{
+    const {list,sha}=await remote(),next=change(list);
+    const r=await gh(API,{method:'PUT',body:JSON.stringify({message:'Update posts',branch:BRANCH,sha,content:b64(bytes(JSON.stringify(next,null,1)))})});
+    if(!r.ok)throw new Error('GitHub said '+r.status);
+    posts=await view(next);say('');return true;
+  }catch(e){say('EIO: not saved ('+e.message+'). Your text is still here.');return false}
+  finally{busy=false}
+}
+async function pack(p){
+  const base={id:p.id,created:p.created};
+  return p.priv?{...base,enc:await seal({title:p.title,text:p.text},pass,salt)}:{...base,title:p.title,text:p.text};
+}
+const upsert=items=>list=>[...items,...list.filter(x=>!items.some(i=>i.id===x.id))];
+
+/* screens */
+function show(v){
+  for(const s of ['list','read','write','login'])$(s).hidden=s!==v;
+  $('shell').hidden=v==='write'||v==='login';armed='';$('del').textContent='rm';
+  document.querySelectorAll('.own').forEach(e=>e.hidden=!token);
+  $('auth').textContent=token?'logout':'login';scrollTo(0,0);
+}
+function ls(){
+  posts.sort((a,b)=>b.created-a.created);
+  let total=0;
+  $('map').replaceChildren(...posts.map(p=>{
+    const n=bytes(p.text).length;total+=n;
+    const b=el('button','');b.style.flex=(n||1)+' 0 0';b.title=p.title+' ('+n+' B)';b.setAttribute('aria-label',b.title);b.onclick=()=>cat(p);return b}));
+  $('usage').textContent=posts.length+' file(s), '+total+' bytes. Bigger block, longer post.';
+  $('posts').replaceChildren(...posts.map((p,i)=>{
+    const b=el('button','','file');
+    b.append(el('span','['+i+'] '+(p.priv?'-rw---':'-rw-r--'),'dim'),el('span',bytes(p.text).length+' B','dim'),el('span',date(p.created),'dim'),el('span',p.title));
+    b.onclick=()=>cat(p);return b}));
+  if(!posts.length)$('posts').append(el('p','total 0','dim'));
+  show('list');
+}
+function cat(p){say('');cur=p;$('rTitle').textContent=p.title;$('rMeta').textContent=addr(p)+' | '+date(p.created)+' | '+(p.priv?'private':'public');$('rBody').textContent=p.text;$('hex').textContent='xxd';show('read')}
+function xxd(){
+  if($('hex').textContent==='cat')return cat(cur);
+  const d=bytes(cur.text).slice(0,512);let out='';
+  for(let i=0;i<d.length;i+=8){const r=[...d.slice(i,i+8)];
+    out+=i.toString(16).padStart(4,'0')+': '+r.map(x=>x.toString(16).padStart(2,'0')).join(' ').padEnd(23)+'  '+r.map(x=>x>31&&x<127?String.fromCharCode(x):'.').join('')+'\n'}
+  $('rBody').textContent=out||'(empty)';$('hex').textContent='cat';
+}
+function vim(p){
+  if(!token)return say('EPERM: read-only. Log in to write.');
+  say('');editing=p;$('title').value=p?p.title:'';$('text').value=p?p.text:'';$('priv').checked=p?p.priv:true;show('write');$(p?'text':'title').focus();
+}
+async function save(){
+  const title=$('title').value.trim(),text=$('text').value;
+  if(!title&&!text.trim())return say('EINVAL: nothing to write.');
+  const p={id:editing?editing.id:String(Date.now()),created:editing?editing.created:Date.now(),title:title||'untitled',text,priv:$('priv').checked};
+  editing=editing||{...p,title:'',text:''};editing.id=p.id;
+  if(await commit(upsert([await pack(p)]))){cat(p);say('"'+p.title+'" pushed. Visitors see public posts after Pages redeploys.')}
+}
+function quit(){
+  const dirty=$('title').value!==(editing?editing.title:'')||$('text').value!==(editing?editing.text:'');
+  if(dirty&&armed!=='q'){armed='q';return say('E37: unsaved changes. Quit again to discard.')}
+  say('');const p=editing&&posts.find(x=>x.id===editing.id);p?cat(p):ls();
+}
+async function rm(){
+  if(armed!=='rm'){armed='rm';$('del').textContent='rm -f ?';return}
+  const id=cur.id;
+  if(await commit(list=>list.filter(x=>x.id!==id))){ls();say('removed.')}
+}
+
+/* owner login */
+function auth(){
+  if(token)return location.reload();
+  say('');$('token').hidden=!!read(VAULT);show('login');
+}
+async function unlock(){
+  const pw=$('pw').value,stored=read(VAULT);
+  if(!stored&&pw.length<12)return say('Use a passphrase of at least 12 characters.');
+  say('deriving key...');
+  try{
+    let t=$('token').value.trim(),s=crypto.getRandomValues(new Uint8Array(16));
+    if(stored){const box=JSON.parse(stored);t=await unseal(box,pw);s=unb64(box.s)}
+    token=t;
+    const {list}=await remote(),locked=list.filter(p=>p.enc);
+    if(locked.length)await unseal(locked[0].enc,pw);
+    pass=pw;salt=s;
+    try{localStorage.setItem(VAULT,JSON.stringify(await seal(t,pw,s)))}catch(e){}
+    posts=await view(list);$('pw').value=$('token').value='';ls();
+    say(read(OLD)?'Old local posts found. Type "migrate" to push them as private.':'logged in.');
+  }catch(e){token=pass='';say('EACCES: wrong passphrase or token.')}
+}
+async function migrate(items){
+  if(!token)return say('EPERM: log in first.');
+  const ok=items.filter(p=>p&&p.id&&typeof p.title==='string'&&typeof p.text==='string'&&Number.isFinite(p.created));
+  const packed=await Promise.all(ok.map(p=>pack({...p,priv:true})));
+  const enc=items.filter(p=>p&&p.id&&p.enc);
+  if(!packed.length&&!enc.length)return say('EINVAL: no posts found.');
+  if(await commit(upsert([...packed,...enc]))){ls();say('imported.');return true}
+}
+async function run(line){
+  const [c,n]=line.trim().split(/\s+/);say('');
+  const p=n===undefined?null:posts[+n];
+  if(c==='ls')ls();
+  else if(c==='touch'||c==='vim')vim(p);
+  else if(c==='shuf')posts.length?cat(posts[Math.random()*posts.length|0]):say('ENOENT: no files yet.');
+  else if((c==='cat'||c==='xxd')&&p){cat(p);if(c==='xxd')xxd()}
+  else if(c==='login'||c==='logout')auth();
+  else if(c==='forget'){try{localStorage.removeItem(VAULT)}catch(e){}location.reload()}
+  else if(c==='migrate'){if(await migrate(JSON.parse(read(OLD)||'[]')))localStorage.removeItem(OLD)}
+  else if(c==='sudo')say('Nice try. This incident will be reported.');
+  else if(c==='help')say('ls | cat N | xxd N | shuf | login | logout | forget | vim N | touch | migrate');
+  else if(c)say(c+': command or file not found. Try help.');
+}
+$('shell').onsubmit=e=>{e.preventDefault();run($('cmd').value);$('cmd').value=''};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if($('write').hidden)run(b.dataset.c);else say('Save or quit the editor first.')});
+$('hex').onclick=xxd;$('edit').onclick=()=>vim(cur);$('del').onclick=rm;$('save').onclick=save;$('quit').onclick=quit;
+$('auth').onclick=()=>{if($('write').hidden)auth();else say('Save or quit the editor first.')};
+$('login').onsubmit=e=>{e.preventDefault();unlock()};
+addEventListener('keydown',e=>{
+  if($('write').hidden)return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}
+  if(e.key==='Escape')quit();
+});
+addEventListener('beforeunload',e=>{if(!$('write').hidden)e.preventDefault()});
+$('export').onclick=async()=>{const {list}=await remote(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(list)],{type:'application/json'}));a.download='devthoughts-backup.json';a.click()};
+$('import').onchange=async e=>{try{await migrate(JSON.parse(await e.target.files[0].text()))}catch(err){say('EINVAL: not a backup file.')}e.target.value=''};
+if(window.chrome)document.documentElement.classList.add('refract');
+addEventListener('pointermove',e=>{const g=e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')});
+let tx=0,ty=0,gx=0,gy=0,raf=0;
+const glow=$('glow'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function follow(){const k=calm?1:.18;gx+=(tx-gx)*k;gy+=(ty-gy)*k;glow.style.translate=gx+'px '+gy+'px';raf=Math.abs(tx-gx)+Math.abs(ty-gy)>.5?requestAnimationFrame(follow):0}
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(glow.style.opacity!=='1'){gx=tx;gy=ty;glow.style.opacity='1'}if(!raf)raf=requestAnimationFrame(follow)});
+addEventListener('pointerdown',()=>glow.style.scale='1.35');
+for(const t of ['pointerup','pointercancel'])addEventListener(t,e=>{glow.style.scale='1';if(e.pointerType!=='mouse')glow.style.opacity='0'});
+document.documentElement.addEventListener('mouseleave',()=>glow.style.opacity='0');
+let ac,muted=false;
+try{muted=localStorage.getItem('devthoughts-muted')==='1'}catch(e){}
+function audio(){if(muted)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=ac||new A();if(ac.state!=='running')ac.resume();return ac}
+function env(src,vol,len,at,out=src){const g=ac.createGain(),t=ac.currentTime+at;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);out.connect(g).connect(ac.destination);src.start(t);src.stop(t+len)}
+function tone(f,type,vol,len,at=0){if(!audio())return;const o=ac.createOscillator();o.type=type;o.frequency.value=f;env(o,vol,len,at)}
+function clack(){
+  if(!audio())return;
+  const b=ac.createBuffer(1,ac.sampleRate*.04,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;s.playbackRate.value=.85+Math.random()*.3;
+  f.type='bandpass';f.frequency.value=2200;f.Q.value=.8;s.connect(f);env(s,.7,.05,0,f);
+  tone(140+Math.random()*40,'triangle',.18,.05);
+}
+for(const id of ['title','text'])$(id).addEventListener('input',e=>{
+  if(e.inputType==='insertLineBreak'){clack();tone(1900,'sine',.16,.5,.04)}else clack();
+});
+$('cmd').addEventListener('input',()=>tone([523,659,784,988,1175][Math.random()*5|0],'square',.04,.045));
+$('shell').addEventListener('submit',()=>[440,660,990].forEach((f,i)=>tone(f,'square',.05,.07,i*.06)));
+const label=()=>$('mute').textContent=muted?'sound: off':'sound: on';
+$('mute').onclick=()=>{muted=!muted;label();try{localStorage.setItem('devthoughts-muted',muted?'1':'0')}catch(e){}tone(880,'square',.04,.08)};
+label();
+ls();
+fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promise.reject()).then(async l=>{if(!token){posts=await view(l);if(!$('list').hidden)ls()}}).catch(()=>say('EIO: could not load posts. Refresh to retry.'));
+['[    0.000000] booting devthoughts','[    0.000042] mounting posts.json','[    0.001337] init: ready. type "help"'].forEach((l,i)=>setTimeout(()=>$('boot').textContent+=l+'\n',i*250));
+</script></body></html>
