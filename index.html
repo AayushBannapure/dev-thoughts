@@ -129,6 +129,9 @@ main{padding-top:3.5rem}
 main{position:relative;z-index:1}
 .zoo{z-index:0}
 .chaoser #term:focus-within,.chaosest #term:focus-within{animation:none}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
+#out{height:auto;max-height:52vh;min-height:8rem}
 </style></head><body><div class="anti" aria-hidden="true"><b>SEGFAULT</b><b>0xDEADBEEF</b><b>KERNEL PANIC</b><b>*(int*)0</b><i></i><i></i><i></i><s></s><s></s><em>NULL</em><em>??!</em><q>ERROR: taste not found [OK] [OK] [ok??]</q><u>core dumped core dumped core dumped core dumped core dumped</u></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="glow" aria-hidden="true"></div>
@@ -475,6 +478,12 @@ addEventListener('pointerdown',e=>{if(still||MOODS.slice(0,3).some(m=>root.class
 // typing anywhere goes to the prompt, even if a click stole focus
 addEventListener('keydown',e=>{if(!$('term').hidden&&!document.querySelector('.over')&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==cmd)cmd.focus()});
 
+// follow the newest output and keep the prompt in view
+function follow_(){out.scrollTop=out.scrollHeight;if(!$('term').hidden)$('shell').scrollIntoView({block:'nearest'})}
+cmd.addEventListener('input',follow_);
+$('shell').addEventListener('submit',()=>requestAnimationFrame(follow_));
+new MutationObserver(follow_).observe(out,{childList:true});
+
 async function run(line){
   const a=(line.match(/"[^"]*"|'[^']*'|\S+/g)||[]).map(s=>s.replace(/^(["'])(.*)\1$/,'$2'));
   const c=a.shift();if(!c)return;
@@ -550,10 +559,26 @@ fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promis
   try{sessionStorage.setItem('dt-booted','1')}catch(e){}
   const o=document.createElement('pre');o.id='bios';o.style.margin=0;o.setAttribute('aria-hidden','true');document.body.append(o);
   const lines=['DEVTHOUGHTS BIOS v1.0','CPU: 1 x overthinking core','Memory test: 640K ... OK','','Loading kernel ............ [ OK ]','Mounting /posts ........... [ OK ]','Starting sarcasm daemon ... [ OK ]','Locating good taste ....... [FAIL]','','press any key to skip','$ ./devthoughts'];
-  let i=0,done=false;
-  const t=setInterval(()=>{if(i<lines.length)o.textContent+=lines[i++]+'\n';else end()},200);
-  function end(){if(done)return;done=true;clearInterval(t);o.className='out';setTimeout(()=>o.remove(),420);removeEventListener('keydown',end)}
-  o.onclick=end;addEventListener('keydown',end);
+  let i=0,t=0,done=false;
+  function start(){
+    o.textContent='';
+    [110,220,440].forEach((f,n)=>tone(f,'sawtooth',.06,.25,n*.08)); // power on
+    tone(1000,'square',.07,.15,.3); // POST beep
+    t=setInterval(()=>{
+      if(i>=lines.length)return end();
+      const l=lines[i++];o.textContent+=l+'\n';
+      if(l.includes('FAIL'))tone(90,'sawtooth',.15,.35);else if(l)tone(600+i*60,'square',.035,.05);
+    },230);
+  }
+  function end(){
+    if(done)return;done=true;clearInterval(t);
+    [523,659,784,1047].forEach((f,n)=>tone(f,'triangle',.09,.45,n*.07)); // ready chime
+    o.className='out';setTimeout(()=>o.remove(),420);removeEventListener('keydown',press,true);
+  }
+  // browsers only allow sound after a click or key press
+  function press(e){e.preventDefault();e.stopPropagation();if(t)end();else start()}
+  o.onclick=press;addEventListener('keydown',press,true);
+  if(muted)start();else o.textContent='[ click or press any key to power on ]';
 })();
 </script>
 </body></html>
