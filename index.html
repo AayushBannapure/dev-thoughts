@@ -93,41 +93,31 @@ input,textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w
 #bios{position:fixed;inset:0;z-index:20;background:#08080a;color:#d6ff00;padding:max(6vh,1.5rem) 1.2rem;white-space:pre-wrap;overflow:hidden;font-size:clamp(12px,2.4vw,17px)}
 #bios.out{animation:tear .4s steps(5) forwards}
 @keyframes tear{30%{translate:-20px 0;filter:invert(1);clip-path:inset(10% 0 30% 0)}60%{translate:25px 0;clip-path:inset(55% 0 5% 0)}100%{clip-path:inset(50% 0 50% 0)}}
+#out{height:58vh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.err{color:var(--red)}
+#shell,.refract #shell{position:static;display:flex;flex-wrap:wrap;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:0;margin-top:.4rem}
+#shell input{flex:1;min-width:10rem;width:auto}
+#shell input,#ex{background:none;border:0;box-shadow:none;border-radius:0;padding:0;outline:0}
+#ps1{color:var(--hot)}
+#text{height:52vh}
 </style></head><body><div class="anti" aria-hidden="true"><b>SEGFAULT</b><b>0xDEADBEEF</b><b>KERNEL PANIC</b><b>*(int*)0</b><i></i><i></i><i></i><s></s><s></s><em>NULL</em><em>??!</em><q>ERROR: taste not found [OK] [OK] [ok??]</q><u>core dumped core dumped core dumped core dumped core dumped</u></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="glow" aria-hidden="true"></div>
 <main>
-<header class="glass"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23ff3df2%22%20d%3D%22M2%2014L51%203l9%2046-47%2010z%22/%3E%3Cpath%20fill%3D%22%23d6ff00%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20d%3D%22M10%209l46%206-7%2045-44-9z%22/%3E%3Cpath%20stroke%3D%22%231b22ff%22%20stroke-width%3D%2210%22%20d%3D%22M44%201L19%2055%22/%3E%3Cpath%20stroke%3D%22%23111%22%20stroke-width%3D%2210%22%20d%3D%22M40%200L15%2054%22/%3E%3Cpath%20fill%3D%22%23ff2b00%22%20d%3D%22M27%2047l36-5%201%2012-35%204z%22/%3E%3Cpath%20fill%3D%22%23111%22%20d%3D%22M45%2018h7v7h-7zM53%2026h5v5h-5z%22/%3E%3C/svg%3E" alt="" style="width:1.5em;height:1.5em;vertical-align:-.35em;margin-right:.3em;rotate:-9deg">/dev/thoughts</h1>
-<pre class="boot" id="boot"></pre></header>
-<p id="status" role="status"></p>
-<section id="list" class="glass">
-  <div id="map" aria-label="Memory map of posts by size"></div>
-  <small class="dim" id="usage"></small>
-  <pre>$ ls -l ~/posts</pre>
-  <div id="posts"></div>
-</section>
-<section id="read" class="glass" hidden>
-  <h2 id="rTitle"></h2><small class="dim" id="rMeta"></small><pre id="rBody"></pre>
-  <div class="row"><button data-c="ls">cd ..</button><button id="hex">xxd</button><button class="own" id="edit">vim</button><button class="own" id="del">rm</button></div>
-</section>
-<section id="write" class="glass" hidden>
-  <p class="dim">-- INSERT --  Ctrl/⌘+S writes, Esc quits</p>
-  <input id="title" placeholder="filename" aria-label="Title">
-  <textarea id="text" placeholder="// what did you break today?" aria-label="Post"></textarea>
-  <label><input type="checkbox" id="priv"> private (encrypted)</label>
-  <div class="row"><button id="save">:wq</button><button id="quit">:q</button></div>
-</section>
-<form id="login" class="glass" hidden><p>owner login</p><input id="token" type="password" placeholder="GitHub token (first time on this device)" aria-label="GitHub token" autocomplete="off"><div class="row"><input id="pw" type="password" placeholder="passphrase" aria-label="Passphrase"></div><div class="row"><button>unlock</button><button type="button" data-c="ls">cancel</button></div></form>
-<form id="shell"><label for="cmd">$</label><input id="cmd" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
-<div class="row"><button id="auth" type="button">login</button><button class="own" data-c="touch">touch new</button><button data-c="shuf">shuf</button><button id="mute" type="button"></button><button class="own" id="export">backup</button><label class="btn own">restore<input id="import" type="file" accept=".json" hidden></label></div>
+<header class="glass"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23ff3df2%22%20d%3D%22M2%2014L51%203l9%2046-47%2010z%22/%3E%3Cpath%20fill%3D%22%23d6ff00%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20d%3D%22M10%209l46%206-7%2045-44-9z%22/%3E%3Cpath%20stroke%3D%22%231b22ff%22%20stroke-width%3D%2210%22%20d%3D%22M44%201L19%2055%22/%3E%3Cpath%20stroke%3D%22%23111%22%20stroke-width%3D%2210%22%20d%3D%22M40%200L15%2054%22/%3E%3Cpath%20fill%3D%22%23ff2b00%22%20d%3D%22M27%2047l36-5%201%2012-35%204z%22/%3E%3Cpath%20fill%3D%22%23111%22%20d%3D%22M45%2018h7v7h-7zM53%2026h5v5h-5z%22/%3E%3C/svg%3E" alt="" style="width:1.5em;height:1.5em;vertical-align:-.35em;margin-right:.3em;rotate:-9deg">/dev/thoughts</h1></header>
+<section id="term" class="glass"><div id="out" role="log"></div>
+<form id="shell"><label id="ps1" for="cmd"></label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></form></section>
+<section id="write" class="glass" hidden><div id="fname"></div><textarea id="text" aria-label="File contents" spellcheck="false"></textarea>
+<form id="exform"><input id="ex" aria-label="Editor command" placeholder=":wq saves and quits, :q quits (Esc jumps here)" autocomplete="off" autocapitalize="off"></form><div id="emsg" role="status"></div></section>
+<input id="import" type="file" accept=".json" hidden>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const REPO='aayushbannapure/dev-thoughts',BRANCH='main';
 const API='https://api.github.com/repos/'+REPO+'/contents/posts.json';
 const VAULT='dt-vault',OLD='scrapbook-posts';
-let posts=[],cur=null,editing=null,armed='',token='',pass='',salt=null,busy=false;
-const say=t=>$('status').textContent=t;
+let posts=[],cur=null,editing=null,token='',pass='',salt=null,busy=false;
+const say=t=>{if(t)print(t,'dim')};
 const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const bytes=s=>new TextEncoder().encode(s);
 const date=ms=>new Date(ms).toISOString().slice(0,10);
@@ -194,113 +184,173 @@ async function pack(p){
 }
 const upsert=items=>list=>[...items,...list.filter(x=>!items.some(i=>i.id===x.id))];
 
-/* screens */
-function show(v){
-  for(const s of ['list','read','write','login'])$(s).hidden=s!==v;
-  $('shell').hidden=v==='write'||v==='login';armed='';$('del').textContent='rm';
-  document.querySelectorAll('.own').forEach(e=>e.hidden=!token);
-  $('auth').textContent=token?'logout':'login';scrollTo(0,0);
-}
-function ls(){
-  posts.sort((a,b)=>b.created-a.created);
-  let total=0;
-  $('map').replaceChildren(...posts.map(p=>{
-    const n=bytes(p.text).length;total+=n;
-    const b=el('button','');b.style.flex=(n||1)+' 0 0';b.title=p.title+' ('+n+' B)';b.setAttribute('aria-label',b.title);b.onclick=()=>cat(p);return b}));
-  $('usage').textContent=posts.length+' file(s), '+total+' bytes. Bigger block, longer post.';
-  $('posts').replaceChildren(...posts.map((p,i)=>{
-    const b=el('button','','file');
-    b.append(el('span','['+i+'] '+(p.priv?'-rw---':'-rw-r--'),'dim'),el('span',bytes(p.text).length+' B','dim'),el('span',date(p.created),'dim'),el('span',p.title));
-    b.onclick=()=>cat(p);return b}));
-  if(!posts.length)$('posts').append(el('p','total 0','dim'));
-  show('list');
-}
-function cat(p){say('');cur=p;$('rTitle').textContent=p.title;$('rMeta').textContent=addr(p)+' | '+date(p.created)+' | '+(p.priv?'private':'public');$('rBody').textContent=p.text;$('hex').textContent='xxd';show('read')}
-function xxd(){
-  if($('hex').textContent==='cat')return cat(cur);
-  const d=bytes(cur.text).slice(0,512);let out='';
-  for(let i=0;i<d.length;i+=8){const r=[...d.slice(i,i+8)];
-    out+=i.toString(16).padStart(4,'0')+': '+r.map(x=>x.toString(16).padStart(2,'0')).join(' ').padEnd(23)+'  '+r.map(x=>x>31&&x<127?String.fromCharCode(x):'.').join('')+'\n'}
-  $('rBody').textContent=out||'(empty)';$('hex').textContent='cat';
-}
-function vim(p){
-  if(!token)return say('EPERM: read-only. Log in to write.');
-  say('');editing=p;$('title').value=p?p.title:'';$('text').value=p?p.text:'';$('priv').checked=p?p.priv:true;show('write');$(p?'text':'title').focus();
-}
-async function save(){
-  const title=$('title').value.trim(),text=$('text').value;
-  if(!title&&!text.trim())return say('EINVAL: nothing to write.');
-  const p={id:editing?editing.id:String(Date.now()),created:editing?editing.created:Date.now(),title:title||'untitled',text,priv:$('priv').checked};
-  editing=editing||{...p,title:'',text:''};editing.id=p.id;
-  if(await commit(upsert([await pack(p)]))){cat(p);say('"'+p.title+'" pushed. Visitors see public posts after Pages redeploys.')}
-}
-function quit(){
-  const dirty=$('title').value!==(editing?editing.title:'')||$('text').value!==(editing?editing.text:'');
-  if(dirty&&armed!=='q'){armed='q';return say('E37: unsaved changes. Quit again to discard.')}
-  say('');const p=editing&&posts.find(x=>x.id===editing.id);p?cat(p):ls();
-}
-async function rm(){
-  if(armed!=='rm'){armed='rm';$('del').textContent='rm -f ?';return}
-  const id=cur.id;
-  if(await commit(list=>list.filter(x=>x.id!==id))){ls();say('removed.')}
-}
-
-/* owner login */
-function auth(){
-  if(token)return location.reload();
-  say('');$('token').hidden=!!read(VAULT);show('login');
-}
-async function unlock(){
-  const pw=$('pw').value,stored=read(VAULT);
-  if(!stored&&pw.length<12)return say('Use a passphrase of at least 12 characters.');
-  say('deriving key...');
-  try{
-    let t=$('token').value.trim(),s=crypto.getRandomValues(new Uint8Array(16));
-    if(stored){const box=JSON.parse(stored);t=await unseal(box,pw);s=unb64(box.s)}
-    token=t;
-    const {list}=await remote(),locked=list.filter(p=>p.enc);
-    if(locked.length)await unseal(locked[0].enc,pw);
-    pass=pw;salt=s;
-    try{localStorage.setItem(VAULT,JSON.stringify(await seal(t,pw,s)))}catch(e){}
-    posts=await view(list);$('pw').value=$('token').value='';ls();
-    say(read(OLD)?'Old local posts found. Type "migrate" to push them as private.':'logged in.');
-  }catch(e){token=pass='';say('EACCES: wrong passphrase or token.')}
-}
 async function migrate(items){
   if(!token)return say('EPERM: log in first.');
   const ok=items.filter(p=>p&&p.id&&typeof p.title==='string'&&typeof p.text==='string'&&Number.isFinite(p.created));
   const packed=await Promise.all(ok.map(p=>pack({...p,priv:true})));
   const enc=items.filter(p=>p&&p.id&&p.enc);
   if(!packed.length&&!enc.length)return say('EINVAL: no posts found.');
-  if(await commit(upsert([...packed,...enc]))){ls();say('imported.');return true}
+  if(await commit(upsert([...packed,...enc]))){say('imported.');return true}
 }
+/* terminal */
+let asking=null,hist=[],at=0,file=null;
+const cmd=$('cmd'),out=$('out');
+function print(t,cls){out.append(el('div',t,cls));out.scrollTop=out.scrollHeight}
+const prompt$=()=>(token?'root':'guest')+'@devthoughts:~/posts'+(token?'#':'$');
+const reprompt=()=>$('ps1').textContent=prompt$();
+function ask(label,secret){$('ps1').textContent=label;cmd.type=secret?'password':'text';return new Promise(r=>asking=r)}
+function answer(v){const r=asking;asking=null;cmd.type='text';reprompt();r(v)}
+
+function files(){
+  const seen={};
+  return [...posts].sort((a,b)=>b.created-a.created).map(p=>{
+    const base=p.title.trim().replace(/[\s\/]+/g,'-')||'untitled';
+    seen[base]=(seen[base]||0)+1;
+    return {name:seen[base]>1?base+'~'+seen[base]:base,p};
+  });
+}
+function find(n){
+  const all=files(),f=all.find(x=>x.name===n)||(/^\d+$/.test(n)?all[+n]:null);
+  if(!f)print(n?n+': no such file':'missing file name. Try ls.','err');
+  return f;
+}
+const size=p=>bytes(p.text).length;
+function hex(text){
+  const d=bytes(text).slice(0,512);let o='';
+  for(let i=0;i<d.length;i+=8){const r=[...d.slice(i,i+8)];
+    o+=i.toString(16).padStart(4,'0')+': '+r.map(x=>x.toString(16).padStart(2,'0')).join(' ').padEnd(23)+'  '+r.map(x=>x>31&&x<127?String.fromCharCode(x):'.').join('')+'\n'}
+  return o||'(empty)';
+}
+const owner=()=>token||(print('permission denied. Run login first.','err'),false);
+
+/* editor */
+function edit(name){
+  const f=files().find(x=>x.name===name)||(/^\d+$/.test(name)?files()[+name]:null);
+  file=f?{...f.p}:{id:String(Date.now()),created:Date.now(),title:name,text:'',priv:true};
+  file.clean=file.text;$('text').value=file.text;$('fname').textContent='"'+file.title+'" '+(file.priv?'[private]':'[public]');
+  $('term').hidden=true;$('write').hidden=false;$('ex').value='';$('text').focus();
+}
+const note=t=>$('emsg').textContent=t;
+function close(){file=null;note('');$('write').hidden=true;$('term').hidden=false;cmd.focus()}
+async function write(){
+  const p={id:file.id,created:file.created,title:file.title,text:$('text').value,priv:file.priv};
+  note('writing...');
+  if(await commit(upsert([await pack(p)]))){file.clean=p.text;note('written, '+size(p)+' B');return true}
+  note(out.lastChild.textContent);return false;
+}
+async function ex(line){
+  const c=line.trim().replace(/^:/,'');
+  if(c==='w')await write();
+  else if(c==='wq'||c==='x'){if(await write())close()}
+  else if(c==='q!')close();
+  else if(c==='q'){if($('text').value===file.clean)close();else note('E37: no write since last change (:q! overrides)')}
+  else note('E492: not an editor command: '+c);
+}
+
+async function login(){
+  if(token)return print('already logged in.');
+  const stored=read(VAULT);
+  const t=stored?'':(await ask('GitHub token:',true))?.trim();
+  if(t===null||t===undefined)return;
+  const pw=await ask('passphrase:',true);
+  if(pw===null)return;
+  if(!stored&&pw.length<12)return print('passphrase needs at least 12 characters.','err');
+  print('deriving key...','dim');
+  try{
+    let s=crypto.getRandomValues(new Uint8Array(16));token=t;
+    if(stored){const box=JSON.parse(stored);token=await unseal(box,pw);s=unb64(box.s)}
+    const {list}=await remote(),locked=list.filter(p=>p.enc);
+    if(locked.length)await unseal(locked[0].enc,pw);
+    pass=pw;salt=s;
+    try{localStorage.setItem(VAULT,JSON.stringify(await seal(token,pw,s)))}catch(e){}
+    posts=await view(list);print('logged in. '+posts.length+' file(s).');
+    if(read(OLD))print('old local posts found. Run migrate.');
+  }catch(e){token=pass='';print('login failed: wrong passphrase, token or repo.','err')}
+  reprompt();
+}
+
+const HELP={
+  ls:'ls [-l]            list posts',cat:'cat FILE           read a post',head:'head FILE          first 10 lines',
+  grep:'grep WORD          search titles and text',wc:'wc FILE            lines, words, bytes',xxd:'xxd FILE           hex dump',
+  shuf:'shuf               read a random post',vim:'vim NAME           create or edit (:w :wq :q :q!)',
+  mv:'mv FILE NEWNAME    rename',rm:'rm [-f] FILE       delete',chmod:'chmod +r|-r FILE   make public or private',
+  login:'login              owner access',logout:'logout             end session',forget:'forget             erase saved token',
+  migrate:'migrate            push old local posts',backup:'backup             download posts.json',restore:'restore            import a backup',
+  sound:'sound on|off       typing sounds',history:'history            past commands',clear:'clear              clear screen (Ctrl+L)',
+  whoami:'whoami             current user',pwd:'pwd                current directory',help:'help [CMD]         this list'
+};
+const RUN={
+  help(a){if(a[0])print(HELP[a[0]]||'no manual entry for '+a[0]);else print(Object.values(HELP).join('\n')+'\nFILE is a name or its number. Tab completes, arrows recall.')},
+  ls(a){const f=files();if(!f.length)return print('total 0');
+    print(a.includes('-l')?f.map((x,i)=>String(i).padStart(2)+' '+(x.p.priv?'-rw-------':'-rw-r--r--')+' '+String(size(x.p)).padStart(6)+' '+date(x.p.created)+' '+x.name).join('\n'):f.map(x=>x.name).join('  '))},
+  cat(a){const f=find(a[0]);if(f)print('# '+f.p.title+'  ('+date(f.p.created)+')\n\n'+f.p.text)},
+  head(a){const f=find(a[0]);if(f)print(f.p.text.split('\n').slice(0,10).join('\n'))},
+  grep(a){const q=a.join(' ').toLowerCase();if(!q)return print('usage: grep WORD','err');
+    for(const x of files())[x.p.title,...x.p.text.split('\n')].forEach(l=>{if(l.toLowerCase().includes(q))print(x.name+': '+l)})},
+  wc(a){const f=find(a[0]);if(f)print(f.p.text.split('\n').length+' '+f.p.text.split(/\s+/).filter(Boolean).length+' '+size(f.p)+' '+f.name)},
+  xxd(a){const f=find(a[0]);if(f)print(hex(f.p.text))},
+  shuf(){const f=files();if(f.length)RUN.cat([f[Math.random()*f.length|0].name]);else print('no files yet.')},
+  vim(a){if(!owner())return;if(!a[0])return print('usage: vim NAME','err');edit(a.join(' '))},
+  async mv(a){if(!owner())return;const f=find(a[0]);if(!f)return;const title=a.slice(1).join(' ');if(!title)return print('usage: mv FILE NEWNAME','err');
+    if(await commit(upsert([await pack({...f.p,title})])))print('renamed.')},
+  async rm(a){if(!owner())return;const force=a[0]==='-f',f=find(a[force?1:0]);if(!f)return;
+    if(!force&&await ask('remove '+f.name+'? [y/N]')!=='y')return;
+    if(await commit(l=>l.filter(x=>x.id!==f.p.id)))print('removed.')},
+  async chmod(a){if(!owner())return;if(a[0]!=='+r'&&a[0]!=='-r')return print('usage: chmod +r|-r FILE','err');const f=find(a[1]);if(!f)return;
+    if(await commit(upsert([await pack({...f.p,priv:a[0]==='-r'})])))print(f.name+' is now '+(a[0]==='+r'?'public':'private'))},
+  login,
+  logout(){location.reload()},
+  forget(){try{localStorage.removeItem(VAULT)}catch(e){}location.reload()},
+  async migrate(){if(!owner())return;if(await migrate(JSON.parse(read(OLD)||'[]')))localStorage.removeItem(OLD)},
+  async backup(){if(!owner())return;const {list}=await remote(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(list)],{type:'application/json'}));a.download='devthoughts-backup.json';a.click()},
+  restore(){if(owner())$('import').click()},
+  sound(a){muted=a[0]==='off';try{localStorage.setItem('devthoughts-muted',muted?'1':'0')}catch(e){}print('sound '+(muted?'off':'on'))},
+  history(){print(hist.join('\n'))},
+  clear(){out.replaceChildren()},
+  whoami(){print(token?'root':'guest')},
+  pwd(){print('/home/'+(token?'root':'guest')+'/posts')},
+  cd(a){if(a[0]&&!['..','~','.','posts'].includes(a[0]))print('cd: no such directory: '+a[0],'err');else print('there is only ~/posts here.','dim')},
+  sudo(){print('nice try. This incident will be reported.')}
+};
 async function run(line){
-  const [c,n]=line.trim().split(/\s+/);say('');
-  const p=n===undefined?null:posts[+n];
-  if(c==='ls')ls();
-  else if(c==='touch'||c==='vim')vim(p);
-  else if(c==='shuf')posts.length?cat(posts[Math.random()*posts.length|0]):say('ENOENT: no files yet.');
-  else if((c==='cat'||c==='xxd')&&p){cat(p);if(c==='xxd')xxd()}
-  else if(c==='login'||c==='logout')auth();
-  else if(c==='forget'){try{localStorage.removeItem(VAULT)}catch(e){}location.reload()}
-  else if(c==='migrate'){if(await migrate(JSON.parse(read(OLD)||'[]')))localStorage.removeItem(OLD)}
-  else if(c==='sudo')say('Nice try. This incident will be reported.');
-  else if(c==='help')say('ls | cat N | xxd N | shuf | login | logout | forget | vim N | touch | migrate');
-  else if(c)say(c+': command or file not found. Try help.');
+  const a=(line.match(/"[^"]*"|'[^']*'|\S+/g)||[]).map(s=>s.replace(/^(["'])(.*)\1$/,'$2'));
+  const c=a.shift();if(!c)return;
+  if(!Object.hasOwn(RUN,c))return print(c+': command not found. Try help.','err');
+  try{await RUN[c](a)}catch(e){print(c+': '+e.message,'err')}
+  reprompt();
 }
-$('shell').onsubmit=e=>{e.preventDefault();run($('cmd').value);$('cmd').value=''};
-document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if($('write').hidden)run(b.dataset.c);else say('Save or quit the editor first.')});
-$('hex').onclick=xxd;$('edit').onclick=()=>vim(cur);$('del').onclick=rm;$('save').onclick=save;$('quit').onclick=quit;
-$('auth').onclick=()=>{if($('write').hidden)auth();else say('Save or quit the editor first.')};
-$('login').onsubmit=e=>{e.preventDefault();unlock()};
+let running=false;
+$('shell').onsubmit=async e=>{
+  e.preventDefault();const v=cmd.value;cmd.value='';
+  if(asking)return answer(v);
+  if(running)return;
+  print(prompt$()+' '+v,'dim');
+  if(v.trim()){hist.push(v)}at=hist.length;
+  running=true;await run(v);running=false;
+};
+cmd.onkeydown=e=>{
+  if(e.ctrlKey&&e.key==='l'){e.preventDefault();RUN.clear()}
+  else if(e.ctrlKey&&e.key==='c'&&cmd.selectionStart===cmd.selectionEnd){e.preventDefault();cmd.value='';if(asking)answer(null);else print('^C')}
+  else if(asking)return;
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();at=Math.max(0,Math.min(hist.length,at+(e.key==='ArrowUp'?-1:1)));cmd.value=hist[at]||''}
+  else if(e.key==='Tab'&&cmd.value){
+    e.preventDefault();const parts=cmd.value.split(' '),last=parts.pop();
+    const hit=(parts.length?files().map(x=>x.name):Object.keys(RUN)).filter(n=>n.startsWith(last));
+    if(!hit.length)return;
+    let common=hit[0];for(const h of hit)while(!h.startsWith(common))common=common.slice(0,-1);
+    cmd.value=[...parts,common].join(' ')+(hit.length===1?' ':'');
+    if(hit.length>1)print(hit.join('  '),'dim');
+  }
+};
+$('term').onclick=()=>{if(!String(getSelection()))cmd.focus()};
+$('exform').onsubmit=e=>{e.preventDefault();ex($('ex').value);$('ex').value=''};
 addEventListener('keydown',e=>{
   if($('write').hidden)return;
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}
-  if(e.key==='Escape')quit();
+  if(e.key==='Escape'){$('ex').value=':';$('ex').focus()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();write()}
 });
-addEventListener('beforeunload',e=>{if(!$('write').hidden)e.preventDefault()});
-$('export').onclick=async()=>{const {list}=await remote(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(list)],{type:'application/json'}));a.download='devthoughts-backup.json';a.click()};
-$('import').onchange=async e=>{try{await migrate(JSON.parse(await e.target.files[0].text()))}catch(err){say('EINVAL: not a backup file.')}e.target.value=''};
+addEventListener('beforeunload',e=>{if(file&&$('text').value!==file.clean)e.preventDefault()});
+$('import').onchange=async e=>{try{await migrate(JSON.parse(await e.target.files[0].text()))}catch(err){print('not a backup file.','err')}e.target.value=''};
 if(window.chrome)document.documentElement.classList.add('refract');
 addEventListener('pointermove',e=>{const g=e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')});
 let tx=0,ty=0,gx=0,gy=0,raf=0;
@@ -323,17 +373,11 @@ function clack(){
   f.type='bandpass';f.frequency.value=2200;f.Q.value=.8;s.connect(f);env(s,.7,.05,0,f);
   tone(140+Math.random()*40,'triangle',.18,.05);
 }
-for(const id of ['title','text'])$(id).addEventListener('input',e=>{
-  if(e.inputType==='insertLineBreak'){clack();tone(1900,'sine',.16,.5,.04)}else clack();
-});
-$('cmd').addEventListener('input',()=>tone([523,659,784,988,1175][Math.random()*5|0],'square',.04,.045));
+for(const id of ['text','ex'])$(id).addEventListener('input',e=>{clack();if(e.inputType==='insertLineBreak')tone(1900,'sine',.16,.5,.04)});
+cmd.addEventListener('input',()=>tone([523,659,784,988,1175][Math.random()*5|0],'square',.04,.045));
 $('shell').addEventListener('submit',()=>[440,660,990].forEach((f,i)=>tone(f,'square',.05,.07,i*.06)));
-const label=()=>$('mute').textContent=muted?'sound: off':'sound: on';
-$('mute').onclick=()=>{muted=!muted;label();try{localStorage.setItem('devthoughts-muted',muted?'1':'0')}catch(e){}tone(880,'square',.04,.08)};
-label();
-ls();
-fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promise.reject()).then(async l=>{if(!token){posts=await view(l);if(!$('list').hidden)ls()}}).catch(()=>say('EIO: could not load posts. Refresh to retry.'));
-['[    0.000000] booting devthoughts','[    0.000042] mounting posts.json','[    0.001337] init: ready. type "help"'].forEach((l,i)=>setTimeout(()=>$('boot').textContent+=l+'\n',i*250));
+reprompt();print('devthoughts shell. Type help, then ls.');
+fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promise.reject()).then(async l=>{if(!token){posts=await view(l);print(posts.length+' public file(s) mounted.','dim')}}).catch(()=>print('could not load posts. Refresh to retry.','err'));
 </script><script>
 (()=>{
   let seen=false;try{seen=sessionStorage.getItem('dt-booted')}catch(e){}
