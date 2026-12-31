@@ -100,6 +100,7 @@ input,textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w
 #shell input,#ex{background:none;border:0;box-shadow:none;border-radius:0;padding:0;outline:0}
 #ps1{color:var(--hot)}
 #text{height:52vh}
+#wpriv{width:auto}#rbody{max-height:60vh;overflow-y:auto}
 </style></head><body><div class="anti" aria-hidden="true"><b>SEGFAULT</b><b>0xDEADBEEF</b><b>KERNEL PANIC</b><b>*(int*)0</b><i></i><i></i><i></i><s></s><s></s><em>NULL</em><em>??!</em><q>ERROR: taste not found [OK] [OK] [ok??]</q><u>core dumped core dumped core dumped core dumped core dumped</u></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="glow" aria-hidden="true"></div>
@@ -107,7 +108,9 @@ input,textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w
 <header class="glass"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23ff3df2%22%20d%3D%22M2%2014L51%203l9%2046-47%2010z%22/%3E%3Cpath%20fill%3D%22%23d6ff00%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20d%3D%22M10%209l46%206-7%2045-44-9z%22/%3E%3Cpath%20stroke%3D%22%231b22ff%22%20stroke-width%3D%2210%22%20d%3D%22M44%201L19%2055%22/%3E%3Cpath%20stroke%3D%22%23111%22%20stroke-width%3D%2210%22%20d%3D%22M40%200L15%2054%22/%3E%3Cpath%20fill%3D%22%23ff2b00%22%20d%3D%22M27%2047l36-5%201%2012-35%204z%22/%3E%3Cpath%20fill%3D%22%23111%22%20d%3D%22M45%2018h7v7h-7zM53%2026h5v5h-5z%22/%3E%3C/svg%3E" alt="" style="width:1.5em;height:1.5em;vertical-align:-.35em;margin-right:.3em;rotate:-9deg">/dev/thoughts</h1></header>
 <section id="term" class="glass"><div id="out" role="log"></div>
 <form id="shell"><label id="ps1" for="cmd"></label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></form></section>
-<section id="write" class="glass" hidden><div id="fname"></div><textarea id="text" aria-label="File contents" spellcheck="false"></textarea>
+<section id="read" class="glass" hidden><h2 id="rtitle"></h2><small class="dim" id="rmeta"></small><pre id="rbody" tabindex="0"></pre>
+<div class="row"><button id="rclose">close</button><button id="redit">edit</button><button id="rdel">delete</button></div></section>
+<section id="write" class="glass" hidden><div id="gbar" hidden><input id="wtitle" placeholder="title" aria-label="Title"><div class="row"><button id="gsave">save</button><button id="gclose">close</button><label><input type="checkbox" id="wpriv"> private (encrypted)</label></div></div><div id="fname"></div><textarea id="text" aria-label="File contents" spellcheck="false"></textarea>
 <form id="exform"><input id="ex" aria-label="Editor command" placeholder=":wq saves and quits, :q quits (Esc jumps here)" autocomplete="off" autocapitalize="off"></form><div id="emsg" role="status"></div></section>
 <input id="import" type="file" accept=".json" hidden>
 </main>
@@ -228,7 +231,7 @@ function edit(name){
   const f=files().find(x=>x.name===name)||(/^\d+$/.test(name)?files()[+name]:null);
   file=f?{...f.p}:{id:String(Date.now()),created:Date.now(),title:name,text:'',priv:true};
   file.clean=file.text;$('text').value=file.text;$('fname').textContent='"'+file.title+'" '+(file.priv?'[private]':'[public]');
-  $('term').hidden=true;$('write').hidden=false;$('ex').value='';$('text').focus();
+  $('term').hidden=true;$('write').hidden=false;$('ex').value='';modes(false);$('text').focus();
 }
 const note=t=>$('emsg').textContent=t;
 function close(){file=null;note('');$('write').hidden=true;$('term').hidden=false;cmd.focus()}
@@ -246,6 +249,42 @@ async function ex(line){
   else if(c==='q'){if($('text').value===file.clean)close();else note('E37: no write since last change (:q! overrides)')}
   else note('E492: not an editor command: '+c);
 }
+
+/* windows */
+let shown=null;
+function reader(p){
+  shown=p;$('rtitle').textContent=p.title;$('rmeta').textContent=date(p.created)+' | '+(p.priv?'private':'public')+' | '+size(p)+' B';
+  $('rbody').textContent=p.text;$('redit').hidden=$('rdel').hidden=!token;$('rdel').textContent='delete';
+  $('term').hidden=true;$('read').hidden=false;$('rbody').focus();
+}
+function shut(){shown=null;$('read').hidden=true;$('term').hidden=false;cmd.focus()}
+function gui(name,post){
+  const f=post?null:files().find(x=>x.name===name||x.p.title===name);
+  const p=post||f?.p;
+  edit('');
+  file=p?{...p,clean:p.text}:{...file,title:name};
+  $('text').value=file.text;$('wtitle').value=file.title;$('wpriv').checked=file.priv;
+  file.cleanTitle=file.title;file.cleanPriv=file.priv;
+  modes(true);(file.title?$('text'):$('wtitle')).focus();
+}
+function modes(win){$('gbar').hidden=!win;$('fname').hidden=$('exform').hidden=win;$('gclose').textContent='close'}
+async function gsave(){
+  file.title=$('wtitle').value.trim()||'untitled';file.priv=$('wpriv').checked;
+  if(await write()){file.cleanTitle=$('wtitle').value=file.title;file.cleanPriv=file.priv}
+}
+const changed=()=>$('text').value!==file.clean||!$('gbar').hidden&&($('wtitle').value!==file.cleanTitle||$('wpriv').checked!==file.cleanPriv);
+$('rclose').onclick=shut;
+$('redit').onclick=()=>{const p=shown;shut();gui('',p)};
+$('rdel').onclick=async()=>{
+  const b=$('rdel'),id=shown.id;
+  if(b.textContent==='delete')return b.textContent='press again to delete';
+  if(await commit(l=>l.filter(x=>x.id!==id))){shut();print('removed.')}
+};
+$('gsave').onclick=gsave;
+$('gclose').onclick=()=>{
+  if(changed()&&$('gclose').textContent==='close')return $('gclose').textContent='discard changes?';
+  close();
+};
 
 async function login(){
   if(token)return print('already logged in.');
@@ -277,13 +316,14 @@ const HELP={
   login:'login              owner access',logout:'logout             end session',forget:'forget             erase saved token',
   migrate:'migrate            push old local posts',backup:'backup             download posts.json',restore:'restore            import a backup',
   sound:'sound on|off       typing sounds',history:'history            past commands',clear:'clear              clear screen (Ctrl+L)',
-  whoami:'whoami             current user',pwd:'pwd                current directory',help:'help [CMD]         this list'
+  whoami:'whoami             current user',pwd:'pwd                current directory',help:'help [CMD]         this list',touch:'touch [NAME]       create or open in a window'
 };
 const RUN={
   help(a){if(a[0])print(HELP[a[0]]||'no manual entry for '+a[0]);else print(Object.values(HELP).join('\n')+'\nFILE is a name or its number. Tab completes, arrows recall.')},
   ls(a){const f=files();if(!f.length)return print('total 0');
     print(a.includes('-l')?f.map((x,i)=>String(i).padStart(2)+' '+(x.p.priv?'-rw-------':'-rw-r--r--')+' '+String(size(x.p)).padStart(6)+' '+date(x.p.created)+' '+x.name).join('\n'):f.map(x=>x.name).join('  '))},
-  cat(a){const f=find(a[0]);if(f)print('# '+f.p.title+'  ('+date(f.p.created)+')\n\n'+f.p.text)},
+  cat(a){const f=find(a[0]);if(f)reader(f.p)},
+  touch(a){if(owner())gui(a.join(' '))},
   head(a){const f=find(a[0]);if(f)print(f.p.text.split('\n').slice(0,10).join('\n'))},
   grep(a){const q=a.join(' ').toLowerCase();if(!q)return print('usage: grep WORD','err');
     for(const x of files())[x.p.title,...x.p.text.split('\n')].forEach(l=>{if(l.toLowerCase().includes(q))print(x.name+': '+l)})},
@@ -345,11 +385,13 @@ cmd.onkeydown=e=>{
 $('term').onclick=()=>{if(!String(getSelection()))cmd.focus()};
 $('exform').onsubmit=e=>{e.preventDefault();ex($('ex').value);$('ex').value=''};
 addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('read').hidden)return shut();
   if($('write').hidden)return;
-  if(e.key==='Escape'){$('ex').value=':';$('ex').focus()}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();write()}
+  const win=!$('gbar').hidden;
+  if(e.key==='Escape'){if(win)return $('gclose').click();$('ex').value=':';$('ex').focus()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();win?gsave():write()}
 });
-addEventListener('beforeunload',e=>{if(file&&$('text').value!==file.clean)e.preventDefault()});
+addEventListener('beforeunload',e=>{if(file&&changed())e.preventDefault()});
 $('import').onchange=async e=>{try{await migrate(JSON.parse(await e.target.files[0].text()))}catch(err){print('not a backup file.','err')}e.target.value=''};
 if(window.chrome)document.documentElement.classList.add('refract');
 addEventListener('pointermove',e=>{const g=e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')});
