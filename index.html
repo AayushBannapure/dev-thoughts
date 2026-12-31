@@ -101,12 +101,30 @@ input,textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w
 #ps1{color:var(--hot)}
 #text{height:52vh}
 #wpriv{width:auto}#rbody{max-height:60vh;overflow-y:auto}
+.over{position:fixed;inset:0;z-index:30;margin:0;width:100%;height:100%}pre.over{background:#08080a;color:#ff7a70;padding:8vh 1.2rem;border:10px solid #ff2b00}canvas.over{background:#08080a}
+main{padding-top:3.5rem}
+#term{border-radius:0;rotate:-.6deg;border:3px solid #d6ff00;box-shadow:14px 14px 0 #ff3df2,-10px -10px 0 #1b22ff}
+#bar{display:flex;justify-content:space-between;align-items:center;margin:-1.2rem -1.4rem 1rem;padding:.3rem .8rem;background:#d6ff00;color:#111;cursor:move;touch-action:none;user-select:none}
+#x{background:#ff2b00;border:2px solid #111;border-radius:0;color:#fff;transition:translate .15s}
+#crt{position:fixed;inset:0;z-index:15;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0004 2px 4px)}
+.anti>*{transition:translate .2s}
+.boom{position:fixed;z-index:14;pointer-events:none;font:800 20px "Martian Mono",monospace;background:#111;padding:0 4px;animation:boom .8s ease-out forwards}
+@keyframes boom{to{translate:var(--dx) var(--dy);rotate:var(--r);opacity:0;scale:1.8}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes wobble{50%{rotate:3deg}}
+@keyframes spin2{to{rotate:1turn}}
+.chaos .anti{animation:hue 8s linear infinite}
+.chaoser .anti{animation:hue 5s linear infinite}.chaoser #term{animation:wobble 2s ease-in-out infinite}.chaoser .anti b{animation:wobble 3s infinite}
+.chaosest .anti{animation:hue 3s linear infinite}.chaosest #term{animation:wobble .9s ease-in-out infinite}.chaosest .anti>*{animation:spin2 5s linear infinite}.chaosest header{animation:wobble 1.3s infinite}
+.calm .anti{opacity:.45}.calm #crt{display:none}
+.calmer .anti{opacity:.18}.calmer #crt,.calmer #glow{display:none}.calmer #term{rotate:0deg;box-shadow:none}
+.calmest .anti,.calmest #crt,.calmest #glow{display:none}.calmest #term{rotate:0deg;box-shadow:none;border:1px solid #ffffff30}.calmest #bar{background:#1b2b4d;color:#fff}
 </style></head><body><div class="anti" aria-hidden="true"><b>SEGFAULT</b><b>0xDEADBEEF</b><b>KERNEL PANIC</b><b>*(int*)0</b><i></i><i></i><i></i><s></s><s></s><em>NULL</em><em>??!</em><q>ERROR: taste not found [OK] [OK] [ok??]</q><u>core dumped core dumped core dumped core dumped core dumped</u></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="glow" aria-hidden="true"></div>
 <main>
 <header class="glass"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23ff3df2%22%20d%3D%22M2%2014L51%203l9%2046-47%2010z%22/%3E%3Cpath%20fill%3D%22%23d6ff00%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20d%3D%22M10%209l46%206-7%2045-44-9z%22/%3E%3Cpath%20stroke%3D%22%231b22ff%22%20stroke-width%3D%2210%22%20d%3D%22M44%201L19%2055%22/%3E%3Cpath%20stroke%3D%22%23111%22%20stroke-width%3D%2210%22%20d%3D%22M40%200L15%2054%22/%3E%3Cpath%20fill%3D%22%23ff2b00%22%20d%3D%22M27%2047l36-5%201%2012-35%204z%22/%3E%3Cpath%20fill%3D%22%23111%22%20d%3D%22M45%2018h7v7h-7zM53%2026h5v5h-5z%22/%3E%3C/svg%3E" alt="" style="width:1.5em;height:1.5em;vertical-align:-.35em;margin-right:.3em;rotate:-9deg">/dev/thoughts</h1></header>
-<section id="term" class="glass"><div id="out" role="log"></div>
+<section id="term" class="glass"><div id="bar"><b>devsh — probably_fine.exe</b><button id="x" type="button" aria-label="Close (good luck)">X</button></div><div id="out" role="log"></div>
 <form id="shell"><label id="ps1" for="cmd"></label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></form></section>
 <section id="read" class="glass" hidden><h2 id="rtitle"></h2><small class="dim" id="rmeta"></small><pre id="rbody" tabindex="0"></pre>
 <div class="row"><button id="rclose">close</button><button id="redit">edit</button><button id="rdel">delete</button></div></section>
@@ -114,6 +132,7 @@ input,textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w
 <form id="exform"><input id="ex" aria-label="Editor command" placeholder=":wq saves and quits, :q quits (Esc jumps here)" autocomplete="off" autocapitalize="off"></form><div id="emsg" role="status"></div></section>
 <input id="import" type="file" accept=".json" hidden>
 </main>
+<div id="crt" aria-hidden="true"></div>
 <script>
 const $=id=>document.getElementById(id);
 const REPO='aayushbannapure/dev-thoughts',BRANCH='main';
@@ -255,9 +274,9 @@ let shown=null;
 function reader(p){
   shown=p;$('rtitle').textContent=p.title;$('rmeta').textContent=date(p.created)+' | '+(p.priv?'private':'public')+' | '+size(p)+' B';
   $('rbody').textContent=p.text;$('redit').hidden=$('rdel').hidden=!token;$('rdel').textContent='delete';
-  $('term').hidden=true;$('read').hidden=false;$('rbody').focus();
+  $('term').hidden=true;$('read').hidden=false;history.replaceState(null,'','#p'+p.id);$('rbody').focus();
 }
-function shut(){shown=null;$('read').hidden=true;$('term').hidden=false;cmd.focus()}
+function shut(){history.replaceState(null,'',location.pathname);shown=null;$('read').hidden=true;$('term').hidden=false;cmd.focus()}
 function gui(name,post){
   const f=post?null:files().find(x=>x.name===name||x.p.title===name);
   const p=post||f?.p;
@@ -352,6 +371,64 @@ const RUN={
   cd(a){if(a[0]&&!['..','~','.','posts'].includes(a[0]))print('cd: no such directory: '+a[0],'err');else print('there is only ~/posts here.','dim')},
   sudo(){print('nice try. This incident will be reported.')}
 };
+/* extras */
+const HEAP=64,blocks=[];let tags=0;
+function heap(){
+  const map=Array(HEAP).fill('.');
+  blocks.forEach(b=>map.fill(b.tag,b.at,b.at+b.n));
+  let big=0,run=0,free=0;for(const c of map){if(c==='.'){free++;big=Math.max(big,++run)}else run=0}
+  print('['+map.join('')+']\nfree '+free+'/'+HEAP+', largest hole '+big+', fragmentation '+(free?Math.round(100*(1-big/free)):0)+'%');
+}
+function overlay(node){
+  node.className='over';document.body.append(node);cmd.blur();
+  const end=()=>{node.remove();removeEventListener('keydown',end);cmd.focus()};
+  setTimeout(()=>{node.onclick=end;addEventListener('keydown',end)},300);
+}
+function rain(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return print('rain: reduced motion is on.');
+  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const data=bytes(posts.map(p=>p.title+p.text).join('')||'devthoughts'),drops=Array.from({length:Math.ceil(c.width/28)},()=>Math.random()*-40);
+  let n=0;overlay(c);
+  const t=setInterval(()=>{
+    if(!c.isConnected)return clearInterval(t);
+    g.fillStyle='rgba(8,8,10,.18)';g.fillRect(0,0,c.width,c.height);g.font='16px monospace';
+    drops.forEach((y,i)=>{g.fillStyle=Math.random()<.05?'#ff3df2':'#d6ff00';g.fillText(data[n++%data.length].toString(16).padStart(2,'0'),i*28,y*18);drops[i]=y*18>c.height&&Math.random()>.95?0:y+1});
+  },60);
+}
+Object.assign(RUN,{
+  malloc(a){const n=+a[0];if(!Number.isInteger(n)||n<1)return print('usage: malloc N','err');
+    let at=0;for(const b of [...blocks].sort((x,y)=>x.at-y.at)){if(b.at-at>=n)break;at=b.at+b.n}
+    if(at+n>HEAP)return print('malloc: cannot allocate memory (NULL)','err');
+    blocks.push({at,n,tag:String.fromCharCode(65+tags++%26)});print('0x'+at.toString(16).padStart(2,'0'));heap()},
+  free(a){const i=blocks.findIndex(b=>b.at===parseInt(a[0],16));if(i<0)return print('free(): double free or invalid pointer','err');blocks.splice(i,1);heap()},
+  heap,rain,
+  panic(){const d=document.createElement('pre');d.textContent='Kernel panic - not syncing: someone typed "panic"\n\nCall Trace:\n  do_curiosity+0x42/0x90\n  sys_poke_it_and_see+0x1f/0x30\n\nYour posts are fine. Press any key to reboot.';overlay(d)},
+  neofetch(){print('  /_   guest or root, you are welcome\n  ----------------\n  OS:     devthoughts\n  Shell:  devsh (JavaScript)\n  Posts:  '+posts.length+'\n  Bytes:  '+posts.reduce((s,p)=>s+size(p),0)+'\n  Screen: '+innerWidth+'x'+innerHeight)}
+});
+Object.assign(HELP,{malloc:'malloc N           toy first-fit allocator',free:'free ADDR          release a block',heap:'heap               show the arena',rain:'rain               hex rain from your posts',panic:'panic              do not',neofetch:'neofetch           system info'});
+
+/* mayhem */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+const MOODS=['calm','calmer','calmest','chaos','chaoser','chaosest'];
+function mood(m){
+  if(still&&m.startsWith('chaos'))return print(m+': reduced motion is on.');
+  root.classList.remove(...MOODS);if(m!=='normal')root.classList.add(m);print('mood: '+m,'dim');
+}
+for(const m of [...MOODS,'normal']){RUN[m]=()=>mood(m);HELP[m]=m.padEnd(19)+(m==='normal'?'reset the mood':'set the mood')}
+let grab=null,ox=0,oy=0,dodges=0;
+$('bar').onpointerdown=e=>{if(e.target.id==='x')return;grab=[e.clientX-ox,e.clientY-oy];$('bar').setPointerCapture(e.pointerId)};
+$('bar').onpointermove=e=>{if(!grab)return;ox=e.clientX-grab[0];oy=e.clientY-grab[1];$('term').style.translate=ox+'px '+oy+'px'};
+$('bar').onpointerup=$('bar').onpointercancel=()=>grab=null;
+$('x').onpointerenter=()=>{if(still||dodges>4)return;dodges++;$('x').style.translate=-Math.random()*200+'px '+(Math.random()*60-30)+'px'};
+$('x').onclick=()=>{print('x: nice catch. There is no exit, only vim.');$('x').style.translate='0';dodges=0;$('term').style.translate='';ox=oy=0};
+addEventListener('pointermove',e=>{if(still)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  document.querySelectorAll('.anti>*').forEach((n,i)=>n.style.translate=x*(i%5+1)*14+'px '+y*(i%3+1)*14+'px')});
+addEventListener('pointerdown',e=>{if(still||MOODS.slice(0,3).some(m=>root.classList.contains(m))||e.target.closest('main'))return;
+  for(let i=0;i<7;i++){const s=el('span',['NULL','0xFF','SIGSEGV','EOF','&&','->','*p'][i],'boom');
+    s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;color:'+['#d6ff00','#ff3df2','#fff'][i%3];
+    for(const [k,v] of [['--dx',Math.random()*300-150+'px'],['--dy',Math.random()*300-150+'px'],['--r',Math.random()*180-90+'deg']])s.style.setProperty(k,v);
+    document.body.append(s);setTimeout(()=>s.remove(),800)}});
+
 async function run(line){
   const a=(line.match(/"[^"]*"|'[^']*'|\S+/g)||[]).map(s=>s.replace(/^(["'])(.*)\1$/,'$2'));
   const c=a.shift();if(!c)return;
@@ -419,7 +496,7 @@ for(const id of ['text','ex'])$(id).addEventListener('input',e=>{clack();if(e.in
 cmd.addEventListener('input',()=>tone([523,659,784,988,1175][Math.random()*5|0],'square',.04,.045));
 $('shell').addEventListener('submit',()=>[440,660,990].forEach((f,i)=>tone(f,'square',.05,.07,i*.06)));
 reprompt();print('devthoughts shell. Type help, then ls.');
-fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promise.reject()).then(async l=>{if(!token){posts=await view(l);print(posts.length+' public file(s) mounted.','dim')}}).catch(()=>print('could not load posts. Refresh to retry.','err'));
+fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promise.reject()).then(async l=>{if(!token){posts=await view(l);print(posts.length+' public file(s) mounted.','dim');const linked=posts.find(p=>'#p'+p.id===location.hash);if(linked)reader(linked)}}).catch(()=>print('could not load posts. Refresh to retry.','err'));
 </script><script>
 (()=>{
   let seen=false;try{seen=sessionStorage.getItem('dt-booted')}catch(e){}
