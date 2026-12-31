@@ -2,7 +2,7 @@
 
 > A blog that thinks it’s an operating system.
 
-**[Live demo](https://aayushbannapure.github.io/devthoughts/)**
+**[Live demo](https://aayushbannapure.github.io/dev-thoughts/)**
 
 `/dev/thoughts` is a single-file blog with a systems programming flavour. Posts are files, the home page is `ls -l`, and there’s a command line at the bottom.
 
