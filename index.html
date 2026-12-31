@@ -119,6 +119,16 @@ main{padding-top:3.5rem}
 .calm .anti{opacity:.45}.calm #crt{display:none}
 .calmer .anti{opacity:.18}.calmer #crt,.calmer #glow{display:none}.calmer #term{rotate:0deg;box-shadow:none}
 .calmest .anti,.calmest #crt,.calmest #glow{display:none}.calmest #term{rotate:0deg;box-shadow:none;border:1px solid #ffffff30}.calmest #bar{background:#1b2b4d;color:#fff}
+.zoo{position:fixed;inset:0;z-index:14;overflow:hidden;pointer-events:none}
+.zoo>*{position:absolute;left:0;top:0}
+.popup{width:170px;background:#c0c0c0;color:#000;border:3px outset #fff;border-top:18px solid #1b22ff;padding:.4rem;font-size:12px}
+.bug{pointer-events:auto;background:#d6ff00;color:#111;font-weight:600;padding:2px 8px;border:2px solid #111}
+.drop{color:#d6ff00;font-size:20px}
+.eye{width:70px;height:70px;border-radius:50%;background:#fff;border:5px solid #111}
+.eye i{position:absolute;left:18px;top:18px;width:24px;height:24px;border-radius:50%;background:#111}
+main{position:relative;z-index:1}
+.zoo{z-index:0}
+.chaoser #term:focus-within,.chaosest #term:focus-within{animation:none}
 </style></head><body><div class="anti" aria-hidden="true"><b>SEGFAULT</b><b>0xDEADBEEF</b><b>KERNEL PANIC</b><b>*(int*)0</b><i></i><i></i><i></i><s></s><s></s><em>NULL</em><em>??!</em><q>ERROR: taste not found [OK] [OK] [ok??]</q><u>core dumped core dumped core dumped core dumped core dumped</u></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="glow" aria-hidden="true"></div>
@@ -409,10 +419,43 @@ Object.assign(HELP,{malloc:'malloc N           toy first-fit allocator',free:'fr
 
 /* mayhem */
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+let beasts=[],frame=0,squashed=0,pen=null;
+function spawn(cls,text,speed){
+  const n=el('div',text,cls),b={n,x:Math.random()*(innerWidth-160),y:Math.random()*(innerHeight-90),vx:(Math.random()<.5?-1:1)*speed,vy:(Math.random()<.5?-1:1)*speed*(.5+Math.random())};
+  pen.append(n);beasts.push(b);return b;
+}
+function bug(){
+  const b=spawn('bug','}:{ BUG',2.5);
+  b.n.onpointerdown=e=>{e.preventDefault();b.n.remove();beasts=beasts.filter(x=>x!==b);print('bug squashed ('+ ++squashed+'). Two more appear.','dim');if(beasts.length<30){bug();bug()}};
+}
+function tick(){
+  for(const b of beasts){
+    b.x+=b.vx;b.y+=b.vy;
+    if(b.rain){if(b.y>innerHeight){b.y=-30;b.x=Math.random()*innerWidth}}
+    else{if(b.x<0||b.x>innerWidth-b.n.offsetWidth)b.vx*=-1,b.x=Math.max(0,Math.min(b.x,innerWidth-b.n.offsetWidth));
+      if(b.y<0||b.y>innerHeight-b.n.offsetHeight)b.vy*=-1,b.y=Math.max(0,Math.min(b.y,innerHeight-b.n.offsetHeight))}
+    b.n.style.translate=b.x+'px '+b.y+'px';
+  }
+  frame=requestAnimationFrame(tick);
+}
+function zoo(m){
+  cancelAnimationFrame(frame);beasts=[];pen?.remove();pen=null;
+  if(m!=='chaoser'&&m!=='chaosest')return;
+  const max=m==='chaosest';pen=el('div','','zoo');document.body.append(pen);
+  ['Segmentation fault. Feelings dumped.','Task failed successfully.','Have you tried deleting System32? Do not.','99 bugs in the code...','malloc(patience) returned NULL'].slice(0,max?5:2).forEach(t=>spawn('popup',t,1.4));
+  for(let i=0;i<(max?8:3);i++)bug();
+  if(max){
+    for(let i=0;i<28;i++){const b=spawn('drop',Math.random()<.5?'0':'1',0);b.rain=true;b.vy=2+Math.random()*4}
+    for(let i=0;i<2;i++){const e=spawn('eye','',.8);e.n.append(el('i',''))}
+  }
+  tick();
+}
+addEventListener('pointermove',e=>{for(const b of beasts)if(b.n.className==='eye'){const a=Math.atan2(e.clientY-b.y-35,e.clientX-b.x-35);b.n.firstChild.style.translate=Math.cos(a)*18+'px '+Math.sin(a)*18+'px'}});
+
 const MOODS=['calm','calmer','calmest','chaos','chaoser','chaosest'];
 function mood(m){
   if(still&&m.startsWith('chaos'))return print(m+': reduced motion is on.');
-  root.classList.remove(...MOODS);if(m!=='normal')root.classList.add(m);print('mood: '+m,'dim');
+  root.classList.remove(...MOODS);zoo(m);if(m!=='normal')root.classList.add(m);print('mood: '+m,'dim');
 }
 for(const m of [...MOODS,'normal']){RUN[m]=()=>mood(m);HELP[m]=m.padEnd(19)+(m==='normal'?'reset the mood':'set the mood')}
 let grab=null,ox=0,oy=0,dodges=0;
@@ -428,6 +471,9 @@ addEventListener('pointerdown',e=>{if(still||MOODS.slice(0,3).some(m=>root.class
     s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;color:'+['#d6ff00','#ff3df2','#fff'][i%3];
     for(const [k,v] of [['--dx',Math.random()*300-150+'px'],['--dy',Math.random()*300-150+'px'],['--r',Math.random()*180-90+'deg']])s.style.setProperty(k,v);
     document.body.append(s);setTimeout(()=>s.remove(),800)}});
+
+// typing anywhere goes to the prompt, even if a click stole focus
+addEventListener('keydown',e=>{if(!$('term').hidden&&!document.querySelector('.over')&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==cmd)cmd.focus()});
 
 async function run(line){
   const a=(line.match(/"[^"]*"|'[^']*'|\S+/g)||[]).map(s=>s.replace(/^(["'])(.*)\1$/,'$2'));
