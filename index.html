@@ -54,8 +54,6 @@ textarea{min-height:19rem;margin-top:.6rem;resize:vertical}
 main>.row>*{background:#111;border-color:#fff}main>.row>:hover{background:#1b22ff}#status:not(:empty){background:#111;padding:.3rem 1rem;border-radius:99px}
 .glass,#shell{background:linear-gradient(135deg,#1a2150d9,#0b1030cc 45%,#1a2150d4)}
 @media(prefers-reduced-transparency:reduce){.glass,#shell,.refract #shell{background:#1a2150;backdrop-filter:none}}
-#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px;z-index:-1;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,scale .2s;filter:blur(18px)}
-#glow::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(#00e5ff,#7a3cff,#ff2bd6,#ffb000,#00e5ff);-webkit-mask:radial-gradient(closest-side,#000 15%,transparent);mask:radial-gradient(closest-side,#000 15%,transparent);animation:spin 4s linear infinite}
 @keyframes spin{to{rotate:1turn}}
 #priv{width:auto}
 .anti{background:#d6ff00 repeating-linear-gradient(93deg,transparent 0 53px,#1b22ff55 53px 56px)}
@@ -83,10 +81,6 @@ h1 img:hover,h1 img:active{animation:glitch .45s steps(1) infinite}
 60%{translate:3px 3px;clip-path:inset(35% 0 30% 0);filter:invert(1)}
 80%{translate:-5px -1px;clip-path:inset(0 0 72% 0);filter:drop-shadow(4px 0 #1b22ff)}
 100%{translate:0;clip-path:none;filter:none}}
-#glow{width:190px;height:190px;margin:-95px;border-radius:0;filter:none}
-#glow::before{border-radius:0;-webkit-mask:none;mask:none;background:repeating-conic-gradient(#d6ff00 0 25%,transparent 0 50%) 0 0/38px 38px;box-shadow:16px 14px 0 -4px #ff3df299,-14px -10px 0 -8px #1b22ffcc;animation:jolt 1.2s steps(1) infinite}
-#glow::after{content:"0xCURSOR";position:absolute;left:100%;top:78%;background:#ff2b00;color:#fff;font-size:13px;padding:0 6px;rotate:-6deg}
-@keyframes jolt{0%{rotate:-8deg}25%{rotate:11deg;translate:6px -4px}50%{rotate:3deg;translate:-5px 5px}75%{rotate:-14deg}}
 body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20fill%3D%22%23ff3df2%22%20d%3D%22M5%206l23%2012-11%202-6%2011z%22/%3E%3Cpath%20fill%3D%22%23d6ff00%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%20d%3D%22M2%202l23%2012-11%202-6%2011z%22/%3E%3C/svg%3E") 2 2,auto}
 button,.btn,label,[type=checkbox]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20fill%3D%22%231b22ff%22%20d%3D%22M5%206l23%2012-11%202-6%2011z%22/%3E%3Cpath%20fill%3D%22%23ff3df2%22%20stroke%3D%22%23111%22%20stroke-width%3D%222%22%20d%3D%22M2%202l23%2012-11%202-6%2011z%22/%3E%3C/svg%3E") 2 2,pointer}
 input,textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Cpath%20stroke%3D%22%23111%22%20stroke-width%3D%227%22%20d%3D%22M9%204h14M16%204v24M9%2028h14%22/%3E%3Cpath%20stroke%3D%22%23d6ff00%22%20stroke-width%3D%223%22%20d%3D%22M10%204h12M16%204v24M10%2028h12%22/%3E%3C/svg%3E") 16 16,text}
@@ -103,7 +97,9 @@ input,textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w
 #wpriv{width:auto}#rbody{max-height:60vh;overflow-y:auto}
 .over{position:fixed;inset:0;z-index:30;margin:0;width:100%;height:100%}pre.over{background:#08080a;color:#ff7a70;padding:8vh 1.2rem;border:10px solid #ff2b00}canvas.over{background:#08080a}
 main{padding-top:3.5rem}
-#term{border-radius:0;rotate:-.6deg;border:3px solid #d6ff00;box-shadow:14px 14px 0 #ff3df2,-10px -10px 0 #1b22ff}
+#term{border-radius:0;rotate:-.6deg;border:3px solid #d6ff00;box-shadow:14px 14px 0 #ff3df2,-10px -10px 0 #1b22ff;resize:both;overflow:auto;min-width:22rem;min-height:20rem;width:min(100%,48rem);max-width:calc(100vw - 2rem);max-height:82vh;position:relative}
+#term #out{min-height:8rem}
+#term::after{content:"";position:absolute;right:2px;bottom:2px;width:14px;height:14px;pointer-events:none;background:linear-gradient(135deg,transparent 0 35%,#d6ff00 36% 48%,transparent 49% 60%,#ff3df2 61% 73%,transparent 74%)}
 #bar{display:flex;justify-content:space-between;align-items:center;margin:-1.2rem -1.4rem 1rem;padding:.3rem .8rem;background:#d6ff00;color:#111;cursor:move;touch-action:none;user-select:none}
 #x{background:#ff2b00;border:2px solid #111;border-radius:0;color:#fff;transition:translate .15s}
 #crt{position:fixed;inset:0;z-index:15;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0004 2px 4px)}
@@ -135,15 +131,159 @@ main{position:relative;z-index:1}
 .anti>*{transition:translate .2s,scale .2s}
 .crumb{position:fixed;z-index:14;pointer-events:none;font-weight:600;text-shadow:2px 2px #111;animation:crumb .9s ease-out forwards}
 @keyframes crumb{to{translate:var(--dx) 40px;rotate:var(--r);opacity:0;scale:.4}}
-.ripple{position:fixed;z-index:14;pointer-events:none;width:200px;height:200px;margin:-100px;border:2px solid #00e5ff;border-radius:50%;animation:ripple 1.1s ease-out forwards}
-@keyframes ripple{from{scale:.1;opacity:.8}to{scale:1.4;opacity:0}}
+.wave{position:fixed;z-index:14;pointer-events:none;font-weight:600;font-size:18px;text-shadow:2px 2px #111}
+.link{position:fixed;left:0;top:0;z-index:14;pointer-events:none;font-weight:600;text-shadow:2px 2px #111}
+.calm .link,.calmer .link,.calmest .link{display:none}
+#glow{position:fixed;left:0;top:0;width:108px;height:108px;margin:-54px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s,scale .2s;filter:drop-shadow(0 0 12px #d6ff0066)}
+#glow::before{content:"";position:absolute;inset:3px;background:conic-gradient(from 0deg,#d6ff00 0 7%,transparent 7% 19%,#00e5ff 19% 22%,transparent 22% 43%,#ff3df2 43% 48%,transparent 48% 68%,#ff2b00 68% 71%,transparent 71%);clip-path:polygon(50% 0,57% 30%,84% 12%,73% 42%,100% 50%,72% 59%,88% 89%,57% 73%,50% 100%,41% 72%,11% 88%,27% 58%,0 50%,28% 41%,12% 12%,43% 28%);filter:drop-shadow(0 0 8px #d6ff00)}
+#glow::after{content:"";position:absolute;inset:29px;border:2px solid #ff3df2;transform:rotate(45deg);box-shadow:0 0 20px 5px #ff3df288,inset 0 0 12px #00e5ff66;background:radial-gradient(circle,#d6ff0022 0 20%,transparent 72%)}
+
+/* --- responsive terminal: the output pane now takes the available height --- */
+#term{
+  display:flex;
+  flex-direction:column;
+  width:min(100%,48rem);
+  height:min(68vh,44rem);
+  min-width:min(22rem,calc(100vw - 2rem));
+  min-height:20rem;
+  max-width:calc(100vw - 2rem);
+  max-height:calc(100vh - 14rem);
+  padding:1.2rem 1.4rem;
+  overflow:hidden;
+  resize:both;
+  rotate:0deg;
+  position:relative;
+}
+#term #bar{
+  flex:0 0 auto;
+  width:auto;
+  margin:-1.2rem -1.4rem .75rem;
+}
+#term #out{
+  flex:1 1 auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+#term #shell{
+  flex:0 0 auto;
+  width:100%;
+  margin:.65rem 0 0;
+}
+#exit-screen{
+  width:min(100%,48rem);
+  max-width:calc(100vw - 2rem);
+  padding:1.2rem 1.4rem;
+  border:3px solid #ff2b00;
+  background:#08080a;
+  box-shadow:12px 12px 0 #d6ff00,-7px -7px 0 #1b22ff;
+}
+#exit-screen .exit-stamp{
+  display:inline-block;
+  margin:0 0 .8rem;
+  padding:.25rem .55rem;
+  background:#ff2b00;
+  color:#fff;
+  border:2px solid #111;
+  font-weight:900;
+  letter-spacing:.08em;
+  rotate:-2deg;
+}
+#exit-screen pre{white-space:pre-wrap;margin:.4rem 0 1rem;color:#d6ff00}
+#exit-screen button{background:#d6ff00;color:#08080a;border:2px solid #08080a;box-shadow:4px 4px 0 #ff3df2}
+#term::after{
+  content:"";
+  position:absolute;
+  right:3px;
+  bottom:3px;
+  width:17px;
+  height:17px;
+  pointer-events:none;
+  background:
+    linear-gradient(135deg,transparent 0 35%,#08080a 36% 44%,#d6ff00 45% 57%,transparent 58% 67%,#ff3df2 68% 80%,transparent 81%);
+  filter:drop-shadow(1px 1px 0 #08080a);
+}
+
+/* The scratch canvas sits above the artwork but below the terminal/content. */
+#scratch-layer{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  opacity:.82;
+}
+main{position:relative;z-index:2}
+#glow{
+  position:fixed;
+  left:0;
+  top:0;
+  width:96px;
+  height:82px;
+  margin:-28px -26px;
+  z-index:1; /* above the backdrop canvas, below the terminal and other windows */
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .16s ease,scale .12s steps(2);
+  filter:drop-shadow(5px 5px 0 #ff3df2) drop-shadow(-4px -3px 0 #00e5ff);
+  mix-blend-mode:normal;
+}
+#glow::before{
+  content:"";
+  position:absolute;
+  inset:5px 8px 8px 5px;
+  background:repeating-linear-gradient(135deg,#d6ff00 0 7px,#08080a 7px 10px,#ff2b00 10px 13px);
+  border:3px solid #08080a;
+  clip-path:polygon(0 4%,86% 0,100% 24%,88% 43%,100% 97%,17% 86%,0 58%,10% 35%);
+  box-shadow:7px 7px 0 #ff3df2;
+  filter:drop-shadow(2px 2px 0 #fff);
+}
+#glow::after{
+  content:"SCRAPE";
+  position:absolute;
+  left:15px;
+  top:28px;
+  padding:5px 4px 4px;
+  color:#08080a;
+  background:#ff3df2;
+  border:2px solid #08080a;
+  box-shadow:5px 4px 0 #00e5ff,7px 6px 0 #08080a;
+  font:900 9px/1 "IBM Plex Mono",monospace;
+  letter-spacing:-1px;
+  transform:rotate(-11deg);
+  text-shadow:1px 1px 0 #fff;
+}
+.anti>*{
+  will-change:translate;
+  transition:translate .14s cubic-bezier(.2,.75,.25,1);
+}
+@media(max-width:600px){
+  #term{min-width:min(18rem,calc(100vw - 2rem));height:min(70vh,42rem);min-height:18rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #scratch-layer{display:none}
+  #glow{transition:none}
+  .anti>*{transition:none}
+}
+
 </style></head><body><div class="anti" aria-hidden="true"><b>SEGFAULT</b><b>0xDEADBEEF</b><b>KERNEL PANIC</b><b>*(int*)0</b><i></i><i></i><i></i><s></s><s></s><em>NULL</em><em>??!</em><q>ERROR: taste not found [OK] [OK] [ok??]</q><u>core dumped core dumped core dumped core dumped core dumped</u></div>
+<canvas id="scratch-layer" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="glow" aria-hidden="true"></div>
 <main>
 <header class="glass"><h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23ff3df2%22%20d%3D%22M2%2014L51%203l9%2046-47%2010z%22/%3E%3Cpath%20fill%3D%22%23d6ff00%22%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20d%3D%22M10%209l46%206-7%2045-44-9z%22/%3E%3Cpath%20stroke%3D%22%231b22ff%22%20stroke-width%3D%2210%22%20d%3D%22M44%201L19%2055%22/%3E%3Cpath%20stroke%3D%22%23111%22%20stroke-width%3D%2210%22%20d%3D%22M40%200L15%2054%22/%3E%3Cpath%20fill%3D%22%23ff2b00%22%20d%3D%22M27%2047l36-5%201%2012-35%204z%22/%3E%3Cpath%20fill%3D%22%23111%22%20d%3D%22M45%2018h7v7h-7zM53%2026h5v5h-5z%22/%3E%3C/svg%3E" alt="" style="width:1.5em;height:1.5em;vertical-align:-.35em;margin-right:.3em;rotate:-9deg">/dev/thoughts</h1></header>
 <section id="term" class="glass"><div id="bar"><b>devsh — probably_fine.exe</b><button id="x" type="button" aria-label="Close (good luck)">X</button></div><div id="out" role="log"></div>
 <form id="shell"><label id="ps1" for="cmd"></label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></form></section>
+<section id="exit-screen" class="glass" hidden aria-live="polite">
+  <p class="exit-stamp">[ PROCESS TERMINATED ]</p>
+  <pre>devsh: session closed
+Your posts are safe. The browser is still running.</pre>
+  <button id="restart" type="button">reopen terminal</button>
+</section>
 <section id="read" class="glass" hidden><h2 id="rtitle"></h2><small class="dim" id="rmeta"></small><pre id="rbody" tabindex="0"></pre>
 <div class="row"><button id="rclose">close</button><button id="redit">edit</button><button id="rdel">delete</button></div></section>
 <section id="write" class="glass" hidden><div id="gbar" hidden><input id="wtitle" placeholder="title" aria-label="Title"><div class="row"><button id="gsave">save</button><button id="gclose">close</button><label><input type="checkbox" id="wpriv"> private (encrypted)</label></div></div><div id="fname"></div><textarea id="text" aria-label="File contents" spellcheck="false"></textarea>
@@ -353,7 +493,8 @@ const HELP={
   login:'login              owner access',logout:'logout             end session',forget:'forget             erase saved token',
   migrate:'migrate            push old local posts',backup:'backup             download posts.json',restore:'restore            import a backup',
   sound:'sound on|off       typing sounds',history:'history            past commands',clear:'clear              clear screen (Ctrl+L)',
-  whoami:'whoami             current user',pwd:'pwd                current directory',help:'help [CMD]         this list',touch:'touch [NAME]       create or open in a window'
+  whoami:'whoami             current user',pwd:'pwd                current directory',help:'help [CMD]         this list',touch:'touch [NAME]       create or open in a window',
+  exit:'exit               close the devsh session'
 };
 const RUN={
   help(a){if(a[0])print(HELP[a[0]]||'no manual entry for '+a[0]);else print(Object.values(HELP).join('\n')+'\nFILE is a name or its number. Tab completes, arrows recall.')},
@@ -384,6 +525,11 @@ const RUN={
   sound(a){muted=a[0]==='off';try{localStorage.setItem('devthoughts-muted',muted?'1':'0')}catch(e){}print('sound '+(muted?'off':'on'))},
   history(){print(hist.join('\n'))},
   clear(){out.replaceChildren()},
+  exit(){
+    print('session terminated.','dim');
+    $('term').hidden=true;$('read').hidden=true;$('write').hidden=true;
+    $('exit-screen').hidden=false;$('restart').focus();
+  },
   whoami(){print(token?'root':'guest')},
   pwd(){print('/home/'+(token?'root':'guest')+'/posts')},
   cd(a){if(a[0]&&!['..','~','.','posts'].includes(a[0]))print('cd: no such directory: '+a[0],'err');else print('there is only ~/posts here.','dim')},
@@ -472,30 +618,179 @@ $('bar').onpointermove=e=>{if(!grab)return;ox=e.clientX-grab[0];oy=e.clientY-gra
 $('bar').onpointerup=$('bar').onpointercancel=()=>grab=null;
 $('x').onpointerenter=()=>{if(still||dodges>4)return;dodges++;$('x').style.translate=-Math.random()*200+'px '+(Math.random()*60-30)+'px'};
 $('x').onclick=()=>{print('x: nice catch. There is no exit, only vim.');$('x').style.translate='0';dodges=0;$('term').style.translate='';ox=oy=0};
-let lastDrop=0,lastRing=0;
-addEventListener('pointermove',e=>{
-  const quiet=MOODS.slice(0,3).some(m=>root.classList.contains(m));
-  if(still||quiet)return;
-  // a ripple that spreads out and nudges what it passes over
-  if(e.timeStamp-lastRing>160){
-    lastRing=e.timeStamp;
-    const r=el('div','','ripple');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
-    document.body.append(r);setTimeout(()=>r.remove(),1100);
-    document.querySelectorAll('.anti>*').forEach(n=>{
-      const dx=n.offsetLeft+n.offsetWidth/2-e.clientX,dy=n.offsetTop+n.offsetHeight/2-e.clientY,dist=Math.hypot(dx,dy)||1;
-      if(dist>400||n.dataset.wave)return;
-      n.dataset.wave=1;const push=10*(1-dist/400),to=dx/dist*push+'px '+dy/dist*push+'px';
-      n.animate([{translate:'0 0'},{translate:to},{translate:'0 0'}],{duration:700,delay:dist*1.5,easing:'ease-in-out'}).onfinish=()=>delete n.dataset.wave;
+$('restart').onclick=()=>{
+  $('exit-screen').hidden=true;$('term').hidden=false;
+  print('session resumed. Type help to continue.','dim');cmd.focus();
+};
+// Pointer-driven backdrop parallax and scratch marks.
+const scratchCanvas=$('scratch-layer');
+const scratchCtx=scratchCanvas.getContext('2d',{alpha:true});
+const anti=document.querySelector('.anti');
+const backdropBits=[...anti.children];
+const depth=[1.1,-1.35,.8,-1.1,1.5,-.7,1.25,-1.2,.65,-1.4,1.0,-.85,.7];
+const debris=['0','1','{','}',';','&','*','0x','■','▲','●','::','//','NULL','SIG','ERR','??'];
+const scrapeInk=['#d6ff00','#ff3df2','#00e5ff','#ff2b00','#fff'];
+let previous=null,lastGlyph=0,scratchFrame=0;
+const gouges=[];
+const fallingDebris=[];
+const SCRATCH_LIFETIME=6000;
+function fitScratch(){
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+  scratchCanvas.width=Math.round(innerWidth*ratio);
+  scratchCanvas.height=Math.round(innerHeight*ratio);
+  scratchCtx.setTransform(ratio,0,0,ratio,0,0);
+  requestScratchRender();
+}
+fitScratch();
+addEventListener('resize',fitScratch);
+
+function requestScratchRender(){
+  if(!scratchFrame&&!still)scratchFrame=requestAnimationFrame(renderScratches);
+}
+
+function drawGouge(a,b,now){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+  if(d<.7)return;
+  const ux=dx/d,uy=dy/d,nx=-uy,ny=ux;
+  const ink=scrapeInk[Math.random()*scrapeInk.length|0];
+  const chips=[];
+  // Save the randomness once so the scratched edges stay rough but do not flicker.
+  const count=Math.min(9,Math.max(2,Math.ceil(d/12)));
+  for(let i=0;i<count;i++){
+    const t=Math.random(),off=(Math.random()-.5)*(5+Math.min(d,26));
+    const side=Math.random()<.5?-1:1;
+    chips.push({
+      x:a.x+dx*t,y:a.y+dy*t,off,
+      len:4+Math.random()*Math.min(25,d*.65+8),side,
+      ink:Math.random()<.34?'#08080a':scrapeInk[Math.random()*scrapeInk.length|0],
+      width:.5+Math.random()*1.3,
+      kick:1+Math.random()*3
     });
   }
-  // leave a trail of junk
-  if(e.timeStamp-lastDrop<45)return;
-  lastDrop=e.timeStamp;
-  const s=el('span',['0','1','{','}',';','&','*','0x','■','▲','::','//'][Math.random()*12|0],'crumb');
-  s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;color:'+['#d6ff00','#ff3df2','#00e5ff','#ff2b00','#fff'][Math.random()*5|0]+';font-size:'+(12+Math.random()*18)+'px';
-  s.style.setProperty('--r',Math.random()*240-120+'deg');s.style.setProperty('--dx',Math.random()*60-30+'px');
-  document.body.append(s);setTimeout(()=>s.remove(),900);
+  gouges.push({a:{x:a.x,y:a.y},b:{x:b.x,y:b.y},dx,dy,ux,uy,nx,ny,d,ink,
+    width:12+Math.random()*4,edgeWidth:4.2+Math.random()*1.8,born:now,chips});
+
+  // Broken symbols and tiny splinters fall away from the fresh cut like debris.
+  if(now-lastGlyph>58&&d>3){
+    lastGlyph=now;
+    const count=1+(Math.random()<.45?1:0);
+    for(let i=0;i<count;i++){
+      const t=.55+Math.random()*.45;
+      const x=a.x+dx*t+nx*(Math.random()*10-5);
+      const y=a.y+dy*t+ny*(Math.random()*10-5);
+      fallingDebris.push({
+        x,y,born:now,
+        vx:ux*(8+Math.random()*25)+(Math.random()-.5)*24,
+        vy:12+Math.random()*34,
+        gravity:18+Math.random()*38,
+        angle:Math.atan2(dy,dx)+(Math.random()-.5)*1.2,
+        spin:(Math.random()-.5)*2.8,
+        size:10+Math.random()*11,
+        glyph:debris[Math.random()*debris.length|0],
+        ink:scrapeInk[Math.random()*scrapeInk.length|0],
+        shard:Math.random()<.38,
+        length:4+Math.random()*9
+      });
+    }
+  }
+  requestScratchRender();
+}
+
+function renderScratches(now){
+  const ctx=scratchCtx;
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+
+  // Each gouge has its own six-second clock: fade out, then remove completely.
+  for(let i=gouges.length-1;i>=0;i--){
+    const g=gouges[i],age=now-g.born;
+    if(age>=SCRATCH_LIFETIME){gouges.splice(i,1);continue}
+    const fade=Math.pow(1-age/SCRATCH_LIFETIME,1.15);
+    ctx.save();
+    ctx.lineCap='square';ctx.lineJoin='miter';
+    ctx.globalAlpha=.48*fade;
+    ctx.strokeStyle='#050506';ctx.lineWidth=g.width;
+    ctx.beginPath();ctx.moveTo(g.a.x+g.nx*1.4,g.a.y+g.ny*1.4);ctx.lineTo(g.b.x+g.nx*1.4,g.b.y+g.ny*1.4);ctx.stroke();
+
+    ctx.globalAlpha=.52*fade;
+    ctx.strokeStyle=g.ink;ctx.lineWidth=g.edgeWidth;
+    ctx.beginPath();ctx.moveTo(g.a.x-g.nx*1.2,g.a.y-g.ny*1.2);ctx.lineTo(g.b.x-g.nx*1.2,g.b.y-g.ny*1.2);ctx.stroke();
+
+    ctx.globalAlpha=.34*fade;ctx.strokeStyle='#fff';ctx.lineWidth=1.15;
+    ctx.beginPath();ctx.moveTo(g.a.x-g.nx*2.8,g.a.y-g.ny*2.8);ctx.lineTo(g.b.x-g.nx*2.8,g.b.y-g.ny*2.8);ctx.stroke();
+
+    for(const c of g.chips){
+      ctx.globalAlpha=(.18+((c.width%1)*.28))*fade;
+      ctx.strokeStyle=c.ink;ctx.lineWidth=c.width;
+      ctx.beginPath();
+      ctx.moveTo(c.x+g.nx*c.off,c.y+g.ny*c.off);
+      ctx.lineTo(c.x+g.ux*c.len*c.side+g.nx*(c.off+c.side*c.kick),
+                 c.y+g.uy*c.len*c.side+g.ny*(c.off+c.side*c.kick));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Chipped characters and splinters tumble down from the scratch and vanish at 6s.
+  for(let i=fallingDebris.length-1;i>=0;i--){
+    const p=fallingDebris[i],age=(now-p.born)/1000;
+    if(age>=SCRATCH_LIFETIME/1000){fallingDebris.splice(i,1);continue}
+    const fade=Math.pow(1-age/(SCRATCH_LIFETIME/1000),1.35);
+    const x=p.x+p.vx*age;
+    const y=p.y+p.vy*age+.5*p.gravity*age*age;
+    ctx.save();ctx.translate(x,y);ctx.rotate(p.angle+p.spin*age);
+    ctx.globalAlpha=.56*fade;
+    if(p.shard){
+      ctx.lineCap='square';ctx.lineWidth=1.4;ctx.strokeStyle='#08080a';
+      ctx.beginPath();ctx.moveTo(-p.length,0);ctx.lineTo(p.length,0);ctx.stroke();
+      ctx.lineWidth=.75;ctx.strokeStyle=p.ink;ctx.beginPath();ctx.moveTo(-p.length,-1);ctx.lineTo(p.length,-1);ctx.stroke();
+    }else{
+      ctx.font='900 '+p.size+'px "IBM Plex Mono",monospace';
+      ctx.lineWidth=2;ctx.strokeStyle='#08080a';ctx.fillStyle=p.ink;
+      ctx.strokeText(p.glyph,0,0);ctx.fillText(p.glyph,0,0);
+    }
+    ctx.restore();
+  }
+
+  if(gouges.length||fallingDebris.length)scratchFrame=requestAnimationFrame(renderScratches);
+  else scratchFrame=0;
+}
+function moveBackdrop(e){
+  if(still)return;
+  const nx=(e.clientX/Math.max(1,innerWidth)-.5);
+  const ny=(e.clientY/Math.max(1,innerHeight)-.5);
+  anti.style.backgroundPosition=(nx*22).toFixed(1)+'px '+(ny*18).toFixed(1)+'px';
+  backdropBits.forEach((node,i)=>{
+    const amount=depth[i%depth.length]*(13+(i%4)*5);
+    node.style.translate=(nx*amount).toFixed(1)+'px '+(ny*amount*.78).toFixed(1)+'px';
+  });
+}
+
+addEventListener('pointermove',e=>{
+  moveBackdrop(e);
+  if(still||e.pointerType==='touch')return;
+  const target=document.elementFromPoint(e.clientX,e.clientY);
+  const overBackdrop=!target?.closest('.glass,.zoo,#bios,button,input,textarea,label');
+  if(!overBackdrop){previous=null;return}
+  const coalesced=typeof e.getCoalescedEvents==='function'?e.getCoalescedEvents():[];
+  const samples=coalesced.length?coalesced:[e];
+  for(const sample of samples){
+    const point={x:sample.clientX,y:sample.clientY};
+    if(previous)drawGouge(previous,point,performance.now());
+    previous=point;
+  }
 });
+addEventListener('pointerdown',e=>{
+  if(still||e.pointerType==='touch')return;
+  const target=document.elementFromPoint(e.clientX,e.clientY);
+  if(target?.closest('.glass,.zoo,#bios,button,input,textarea,label'))return;
+  previous={x:e.clientX,y:e.clientY};
+  // A small impact nick makes a quick press feel like the cursor bit into the paper.
+  const p=previous;
+  drawGouge({x:p.x-2,y:p.y+1},{x:p.x+2,y:p.y-1},performance.now());
+});
+addEventListener('pointerup',()=>{previous=null});
+addEventListener('pointercancel',()=>{previous=null});
+document.documentElement.addEventListener('mouseleave',()=>{previous=null});
 addEventListener('pointerdown',e=>{if(still||MOODS.slice(0,3).some(m=>root.classList.contains(m))||e.target.closest('main'))return;
   for(let i=0;i<7;i++){const s=el('span',['NULL','0xFF','SIGSEGV','EOF','&&','->','*p'][i],'boom');
     s.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;color:'+['#d6ff00','#ff3df2','#fff'][i%3];
@@ -555,12 +850,33 @@ $('import').onchange=async e=>{try{await migrate(JSON.parse(await e.target.files
 if(window.chrome)document.documentElement.classList.add('refract');
 addEventListener('pointermove',e=>{const g=e.target.closest('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')});
 let tx=0,ty=0,gx=0,gy=0,raf=0;
+let lastPointer=null,pointerVX=0,pointerVY=0,lastPointerTime=0,dragPhase=0;
 const glow=$('glow'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function follow(){const k=calm?1:.18;gx+=(tx-gx)*k;gy+=(ty-gy)*k;glow.style.translate=gx+'px '+gy+'px';raf=Math.abs(tx-gx)+Math.abs(ty-gy)>.5?requestAnimationFrame(follow):0}
-addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(glow.style.opacity!=='1'){gx=tx;gy=ty;glow.style.opacity='1'}if(!raf)raf=requestAnimationFrame(follow)});
+function follow(now){
+  // A small counter-motion offset makes the gizmo feel as if it has mass.
+  // Its drag multiplier breathes gently instead of staying mechanically constant.
+  const wave=1+Math.sin(now*.0021+dragPhase)*.24+Math.sin(now*.00073+dragPhase*1.7)*.13;
+  const drag=calm?0:Math.min(22,Math.hypot(pointerVX,pointerVY)*.095*wave);
+  const speed=Math.hypot(pointerVX,pointerVY)||1;
+  const lagX=tx-(pointerVX/speed)*drag;
+  const lagY=ty-(pointerVY/speed)*drag;
+  const k=calm?1:.16;
+  gx+=(lagX-gx)*k;gy+=(lagY-gy)*k;
+  glow.style.translate=gx+'px '+gy+'px';
+  // Velocity decays while the pointer is still, so the cursor settles naturally.
+  pointerVX*=.88;pointerVY*=.88;
+  raf=(Math.abs(lagX-gx)+Math.abs(lagY-gy)>.35||Math.hypot(pointerVX,pointerVY)>.08)?requestAnimationFrame(follow):0;
+}
+addEventListener('pointermove',e=>{
+  const now=performance.now();
+  if(lastPointer&&lastPointerTime){const dt=Math.max(8,now-lastPointerTime);const vx=(e.clientX-lastPointer.x)/dt*16.67,vy=(e.clientY-lastPointer.y)/dt*16.67;pointerVX=pointerVX*.35+vx*.65;pointerVY=pointerVY*.35+vy*.65}
+  lastPointer={x:e.clientX,y:e.clientY};lastPointerTime=now;tx=e.clientX;ty=e.clientY;
+  if(glow.style.opacity!=='1'){gx=tx;gy=ty;glow.style.opacity='1'}
+  if(!raf)raf=requestAnimationFrame(follow);
+});
 addEventListener('pointerdown',()=>glow.style.scale='1.35');
 for(const t of ['pointerup','pointercancel'])addEventListener(t,e=>{glow.style.scale='1';if(e.pointerType!=='mouse')glow.style.opacity='0'});
-document.documentElement.addEventListener('mouseleave',()=>glow.style.opacity='0');
+document.documentElement.addEventListener('mouseleave',()=>{glow.style.opacity='0';pointerVX=pointerVY=0;lastPointer=null;lastPointerTime=0});
 let ac,muted=false;
 try{muted=localStorage.getItem('devthoughts-muted')==='1'}catch(e){}
 function audio(){if(muted)return null;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=ac||new A();if(ac.state!=='running')ac.resume();return ac}
@@ -609,3 +925,4 @@ fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promis
 })();
 </script>
 </body></html>
+dev
