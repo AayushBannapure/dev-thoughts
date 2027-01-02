@@ -376,7 +376,7 @@ async function migrate(items){
 let asking=null,hist=[],at=0,file=null;
 const cmd=$('cmd'),out=$('out');
 function print(t,cls){out.append(el('div',t,cls));out.scrollTop=out.scrollHeight}
-const prompt$=()=>(token?'root':'guest')+'@devthoughts:~/posts'+(token?'#':'$');
+const prompt$=()=>(token?'root':'guest')+'@oughts:~/posts'+(token?'#':'$');
 const reprompt=()=>$('ps1').textContent=prompt$();
 function ask(label,secret){$('ps1').textContent=label;cmd.type=secret?'password':'text';return new Promise(r=>asking=r)}
 function answer(v){const r=asking;asking=null;cmd.type='text';reprompt();r(v)}
@@ -924,5 +924,112 @@ fetch('posts.json?t='+Date.now()).then(r=>r.status===404?[]:r.ok?r.json():Promis
   if(muted)start();else o.textContent='[ click or press any key to power on ]';
 })();
 </script>
+<script>
+/* devthoughts upgrades: load after the main scripts in index.html */
+(()=>{
+const css=document.createElement('style');
+css.textContent=`
+.file-link{background:none;border:0;border-radius:0;box-shadow:none;padding:0;color:var(--cool);text-decoration:underline;font:inherit;text-align:left}
+.ls-row{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.md a{color:var(--cool)}.md h3,.md h4,.md h5{margin:.6rem 0;color:var(--hot)}
+.md blockquote{margin:.6rem 0;padding-left:.8rem;border-left:4px solid #ff3df2;color:var(--dim)}
+.md code{background:#02041a99;padding:0 .25rem}
+.md .code{display:block;background:#02041acc;padding:.8rem;margin:.6rem 0;border-left:4px solid #d6ff00;white-space:pre;overflow-x:auto}
+.md .code code{background:none;padding:0}
+.md hr{border:0;border-top:2px dashed var(--dim)}
+.tk-c{color:#8d97bd}.tk-s{color:#d6ff00}.tk-n{color:#ffb000}.tk-k{color:#ff7ae9;font-weight:600}
+#preview{max-height:52vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}`;
+document.head.append(css);
+
+/* Markdown, built from DOM nodes only, so post text can never inject HTML */
+const add=(parent,tag,text='',cls='')=>{const e=el(tag,text,cls);parent.append(e);return e};
+function inline(parent,text){
+  const re=/`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)|(https?:\/\/[^\s<>]*[^\s<>.,;:!?'")\]])|\*\*([^\n]+?)\*\*|(?<![\w*])\*(?![\s*])([^*\n]*[^\s*])\*(?![\w*])|(?<!\w)_(?![\s_])([^_\n]*[^\s_])_(?!\w)/g;
+  let last=0,m;
+  while((m=re.exec(text))){
+    parent.append(text.slice(last,m.index));last=re.lastIndex;
+    const [,code,label,url,bare,bold,star,under]=m;
+    if(code)add(parent,'code',code);
+    else if(url||bare){const a=add(parent,'a',label||bare);a.href=url||bare;a.target='_blank';a.rel='noopener noreferrer'}
+    else if(bold)add(parent,'strong',bold);
+    else add(parent,'em',star||under);
+  }
+  parent.append(text.slice(last));
+}
+const WORDS='auto|bool|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while|fn|let|mut|pub|impl|trait|match|use|mod|unsafe|loop|move|ref|self|where|class|def|import|from|func|var|package|async|await|function|new|null|true|false|NULL';
+function highlight(parent,code,lang){
+  const hash=/^(py|python|sh|bash|shell|toml|yaml|yml|make|makefile)$/i.test(lang);
+  const re=new RegExp('(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/.*'+(hash?'|#.*':'')+')|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])\')|\\b(0x[\\da-fA-F]+|\\d+(?:\\.\\d+)?)\\b|(#\\w+|\\b(?:'+WORDS+')\\b)','g');
+  let last=0,m;
+  while((m=re.exec(code))){
+    parent.append(code.slice(last,m.index));last=re.lastIndex;
+    add(parent,'span',m[0],m[1]?'tk-c':m[2]?'tk-s':m[3]?'tk-n':'tk-k');
+  }
+  parent.append(code.slice(last));
+}
+function markdown(box,text){
+  box.replaceChildren();box.classList.add('md');
+  const lines=text.replace(/\r/g,'').split('\n');
+  const special=/^(```|#{1,3}\s|>|\s*[-*]\s|---+\s*$)/;
+  for(let i=0;i<lines.length;){
+    const l=lines[i];let m;
+    if((m=l.match(/^```\s*(\S*)/))){
+      const body=[];for(i++;i<lines.length&&!lines[i].startsWith('```');i++)body.push(lines[i]);
+      i++;highlight(add(add(box,'span','','code'),'code'),body.join('\n'),m[1]);
+    }else if((m=l.match(/^(#{1,3})\s+(.*)/))){inline(add(box,'h'+(m[1].length+2)),m[2]);i++}
+    else if(l.startsWith('>')){
+      const q=[];while(i<lines.length&&lines[i].startsWith('>'))q.push(lines[i++].replace(/^>\s?/,''));
+      inline(add(box,'blockquote'),q.join('\n'));
+    }else if(/^---+\s*$/.test(l)){add(box,'hr');i++}
+    else if(/^\s*[-*]\s/.test(l)){inline(add(box,'div'),'• '+l.replace(/^\s*[-*]\s+/,''));i++}
+    else{
+      const p=[l];for(i++;i<lines.length&&!special.test(lines[i]);i++)p.push(lines[i]);
+      inline(add(box,'div'),p.join('\n'));
+    }
+  }
+}
+
+/* cat renders Markdown */
+const openReader=reader;
+reader=p=>{openReader(p);markdown($('rbody'),p.text)};
+
+/* preview for both editors */
+const preview=el('div','');preview.id='preview';preview.hidden=true;$('text').after(preview);
+const button=el('button','preview');button.type='button';$('gclose').after(button);
+function setPreview(on){
+  if(on)markdown(preview,$('text').value);
+  preview.hidden=!on;$('text').hidden=on;button.textContent=on?'keep writing':'preview';
+}
+button.onclick=()=>setPreview(preview.hidden);
+const openEditor=edit;edit=name=>{setPreview(false);openEditor(name)};
+const exCommand=ex;
+ex=async line=>{
+  if(line.trim().replace(/^:/,'')==='preview'){setPreview(preview.hidden);note(preview.hidden?'':'previewing. :preview again to edit');return}
+  await exCommand(line);
+};
+$('ex').placeholder=':wq saves, :q quits, :preview renders Markdown';
+
+/* clickable ls */
+RUN.ls=(a=[])=>{
+  const all=files();if(!all.length)return print('total 0');
+  const box=el('div','',a.includes('-l')?'':'ls-row');
+  all.forEach(({name,p},i)=>{
+    const row=a.includes('-l')?add(box,'div',String(i).padStart(2)+' '+(p.priv?'-rw-------':'-rw-r--r--')+' '+String(size(p)).padStart(6)+' '+date(p.created)+' '):box;
+    const b=add(row,'button',name,'file-link');b.type='button';
+    b.onclick=e=>{e.stopPropagation();const now=posts.find(x=>x.id===p.id);now?reader(now):print(name+': no such file','err')};
+  });
+  out.append(box);
+};
+
+/* run ls once the public posts have loaded */
+const first=new MutationObserver(()=>{
+  if(!out.textContent.includes('public file(s) mounted.'))return;
+  first.disconnect();print(prompt$()+' ls','dim');RUN.ls();
+});
+first.observe(out,{childList:true});
+
+/* respect the OS reduced-motion setting */
+if(still)mood('calmest');
+})();
+</script>
 </body></html>
-dev
